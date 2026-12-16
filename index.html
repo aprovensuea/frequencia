@@ -102,6 +102,24 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .resumo .conta b{font-size:32px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duas ul{max-height:260px;overflow:auto}
+/* celular */
+@media (max-width:640px){
+  .topo{flex-wrap:wrap;gap:8px 10px;padding:12px 12px 10px}
+  .topo img{height:30px}.topo h1{font-size:18px}
+  .topo .quem{order:3;width:100%;text-align:left;font-size:12px}
+  .sair{padding:6px 10px;font-size:13px}
+  main{padding:12px}.card{padding:16px}
+  .login{margin:16px auto}.login h2{font-size:32px}
+  .opcoes{grid-template-columns:1fr 1fr}
+  .cab-ch h2{font-size:24px}.cab-ch .dir{margin-left:0;width:100%}.cab-ch .dir .btn{flex:1}
+  .cam{aspect-ratio:1/1}.cam .mira{inset:16% 14%}
+  .conta b{font-size:30px}.conta{padding:10px}
+  .res{grid-template-columns:96px 1fr;gap:12px;padding:12px;min-height:150px}
+  .res .foto{width:96px;height:122px}.res .estado{font-size:22px}.res .nome{font-size:18px}.res .meta{font-size:14px}
+  .manual{flex-direction:column}.manual .btn{width:100%}
+  .resumo{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}
+  .jan{padding:18px}.jan .acoes .btn{flex:1}
+}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;z-index:70}
 </style>
 </head>
@@ -119,7 +137,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
     <h2>Entrar</h2>
     <p>Use o seu e-mail da UEA e a sua senha. No primeiro acesso, use o código que a coordenação entregou: você vai criar a sua senha em seguida.</p>
     <div class="campo"><label class="rot" for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" placeholder="nome@uea.edu.br"></div>
-    <div class="campo"><label class="rot" for="lgCod">Senha (ou código do 1º acesso)</label><input id="lgCod" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+    <div class="campo"><label class="rot" for="lgCod">Senha (ou código do 1º acesso)</label><input id="lgCod" type="password" autocomplete="current-password" placeholder="Sua senha ou o código de 6 números"></div>
     <button class="btn prim" id="lgBtn" type="button" style="width:100%">Entrar</button>
     <div class="erro oculto" id="lgErro"></div>
   </section>
