@@ -13,13 +13,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--roxo:#754696;--roxo-esc:#5b2d80;--verde:#127532;--verde-cl:#dff0df;--petroleo:#143c3c;--tinta:#1d2a29;--cinza:#3d5654;--linha:#d6dfdd;--fundo:#eef2f1;--vermelho:#a3221a;--verm-cl:#fde8e6;--amarelo:#8a5a00;--amar-cl:#fff1d6;--azul:#0f4d68;--azul-cl:#e2f1fa}
+[data-turma="SIS 1"]{--tc:#127532;--tf:#fff}[data-turma="SIS 2"]{--tc:#f08221;--tf:#1d1209}[data-turma="SIS 3"]{--tc:#1b6fa0;--tf:#fff}[data-turma="Macro"]{--tc:#754696;--tf:#fff}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
+img{max-width:100%}
 html,body{margin:0;background:var(--fundo);color:var(--tinta);font-family:Montserrat,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50;background:linear-gradient(90deg,#37a935 0 12.5%,#fab61e 0 25%,#f08221 0 37.5%,#754696 0 50%,#127532 0 62.5%,#64af2e 0 75%,#23a9e1 0 87.5%,#2692c0 0)}
+.barra-marca{height:6px;background:linear-gradient(90deg,#37a935 0 12.5%,#fab61e 0 25%,#f08221 0 37.5%,#754696 0 50%,#127532 0 62.5%,#64af2e 0 75%,#23a9e1 0 87.5%,#2692c0 0)}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.05}
 button,input,select{font:inherit}
 .oculto{display:none!important}
-.topo{display:flex;align-items:center;gap:16px;padding:16px 22px 12px;background:#fff;border-bottom:1px solid var(--linha)}
+.topo{display:flex;align-items:center;gap:16px;padding:14px 22px 12px;background:#fff;border-bottom:1px solid var(--linha)}
 .topo img{height:40px}
 .topo h1{font-size:24px;color:var(--petroleo);margin-right:auto}
 .topo .quem{text-align:right;font-size:14px;font-weight:600;color:var(--cinza);line-height:1.35}
@@ -48,6 +51,8 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .opcoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .opcoes.dois{grid-template-columns:1fr 1fr}
 .op{border:2px solid #b9c7c4;background:#fff;padding:14px 10px;text-align:center;cursor:pointer;font-weight:700;color:var(--cinza);min-height:74px}
+.op[data-t]{border-top:8px solid var(--tc)}
+.op[data-t].on{background:var(--tc);border-color:var(--tc);box-shadow:none;color:var(--tf)}.op[data-t].on b{color:var(--tf)}
 .op b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--tinta);letter-spacing:.02em}
 .op.on{border-color:var(--roxo);background:#f3ecf9;box-shadow:inset 0 0 0 2px var(--roxo)}
 .op.on b{color:var(--roxo-esc)}
@@ -61,9 +66,11 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .mini{padding:8px 14px;min-height:0;font-size:15px}
 /* chamada */
 .cham{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:960px){.cham{grid-template-columns:1fr}}
+@media (max-width:960px){.cham{grid-template-columns:1fr;gap:14px}.cam{aspect-ratio:auto;height:min(52vh,520px)}.painel{display:flex;flex-direction:column}.painel .res{order:-1}.painel .barra-p{order:0}}
 .cab-ch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.cab-ch h2{font-size:32px;color:var(--petroleo)}
+.cab-ch h2{font-size:32px;color:var(--petroleo);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:inline-block;font-family:Anton,sans-serif;font-weight:400;padding:4px 12px 3px;background:var(--tc,#3d5654);color:var(--tf,#fff);letter-spacing:.03em}
+#telaCham[data-turma] .cam{outline:6px solid var(--tc);outline-offset:-6px}
 .cab-ch .sub{font-weight:700;color:var(--cinza)}
 .cab-ch .dir{margin-left:auto;display:flex;gap:10px}
 .cam{position:relative;background:#0b1514;aspect-ratio:4/3;overflow:hidden}
@@ -102,17 +109,23 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .resumo .conta b{font-size:32px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duas ul{max-height:260px;overflow:auto}
+/* tablet em pé e celular: nome do monitor numa linha só, embaixo */
+@media (max-width:900px){
+  .topo{flex-wrap:wrap;gap:8px 12px;padding:12px 16px 10px}
+  .topo h1{white-space:nowrap}
+  .topo .quem{order:3;width:100%;text-align:left;font-size:13px}
+  .topo .quem br{display:none}.topo .quem span:before{content:" · "}
+}
+.sair{white-space:nowrap}
 /* celular */
 @media (max-width:640px){
-  .topo{flex-wrap:wrap;gap:8px 10px;padding:12px 12px 10px}
   .topo img{height:30px}.topo h1{font-size:18px}
-  .topo .quem{order:3;width:100%;text-align:left;font-size:12px}
   .sair{padding:6px 10px;font-size:13px}
   main{padding:12px}.card{padding:16px}
   .login{margin:16px auto}.login h2{font-size:32px}
   .opcoes{grid-template-columns:1fr 1fr}
   .cab-ch h2{font-size:24px}.cab-ch .dir{margin-left:0;width:100%}.cab-ch .dir .btn{flex:1}
-  .cam{aspect-ratio:1/1}.cam .mira{inset:16% 14%}
+  .cam{height:min(46vh,380px)}.cam .mira{inset:12% 18%}
   .conta b{font-size:30px}.conta{padding:10px}
   .res{grid-template-columns:96px 1fr;gap:12px;padding:12px;min-height:150px}
   .res .foto{width:96px;height:122px}.res .estado{font-size:22px}.res .nome{font-size:18px}.res .meta{font-size:14px}
@@ -124,6 +137,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 </style>
 </head>
 <body>
+<div class="barra-marca" aria-hidden="true"></div>
 <header class="topo">
   <img src="logo.png" alt="AprovENS">
   <h1>Central de Frequência</h1>
@@ -188,7 +202,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
           <div class="aviso" id="camAviso">Aponte a câmera para o QR da carteirinha</div>
         </div>
       </div>
-      <div>
+      <div class="painel">
         <div class="contas">
           <div class="conta p"><small>Presentes</small><b id="nPres">0</b></div>
           <div class="conta"><small>Elegíveis</small><b id="nEleg">0</b></div>
@@ -310,13 +324,13 @@ function iniciar() {
   }).catch(function (e) { if (st.tok) { mostra('telaLogin'); erro('lgErro', e.message); } });
 }
 function desenharOpcoes() {
-  $('opTurmas').innerHTML = st.ctx.turmas.map(function (t) { return '<button type="button" class="op' + (st.turma === t.turma ? ' on' : '') + '" data-t="' + esc(t.turma) + '"><b>' + esc(t.turma) + '</b>' + t.elegiveis + ' ativos</button>'; }).join('');
+  $('opTurmas').innerHTML = st.ctx.turmas.map(function (t) { return '<button type="button" class="op' + (st.turma === t.turma ? ' on' : '') + '" data-t="' + esc(t.turma) + '" data-turma="' + esc(t.turma) + '"><b>' + esc(t.turma) + '</b>' + t.elegiveis + ' ativos</button>'; }).join('');
   $('opTurnos').innerHTML = st.ctx.turnos.map(function (t) { return '<button type="button" class="op' + (st.turno === t ? ' on' : '') + '" data-u="' + t + '"><b>' + t + '</b>' + (t === 'MANHÃ' ? 'a partir das 07h45' : 'até as 17h30') + '</button>'; }).join('');
 }
 function carregarChamadas() {
   chamar('chamadas').then(function (l) {
     $('listaCham').innerHTML = l.length ? l.map(function (c) {
-      return '<li><div><b>' + esc(c.turma) + ' · ' + esc(c.turno) + '</b><br><span style="color:var(--cinza)">' + dataBr(c.data) + (c.atividade ? ' · ' + esc(c.atividade) : '') + '</span></div>' +
+      return '<li><div><span class="chip" data-turma="' + esc(c.turma) + '">' + esc(c.turma) + '</span> <b>' + esc(c.turno) + '</b><br><span style="color:var(--cinza)">' + dataBr(c.data) + (c.atividade ? ' · ' + esc(c.atividade) : '') + '</span></div>' +
         '<span class="etq ' + (c.status === 'ABERTA' ? 'ab' : 'en') + '">' + esc(c.status) + '</span>' +
         '<button class="btn linha mini acao" type="button" data-s="' + esc(c.id) + '">' + (c.status === 'ABERTA' ? 'Continuar' : 'Ver') + '</button></li>';
     }).join('') : '<li>Nenhuma chamada ainda.</li>';
@@ -339,7 +353,8 @@ function retomar(id) {
 // ---------- chamada ----------
 function entrarNaChamada(s) {
   st.ses = s; sessionStorage.setItem('freq_ses', s.id);
-  $('chTit').textContent = s.turma + ' · ' + s.turno;
+  $('chTit').innerHTML = '<span class="chip" data-turma="' + esc(s.turma) + '">' + esc(s.turma).replace(' ', '&nbsp;') + '</span>' + esc(s.turno);
+  $('telaCham').setAttribute('data-turma', s.turma);
   $('chSub').textContent = dataBr(s.data) + (s.atividade ? ' · ' + s.atividade : '') + (s.status !== 'ABERTA' ? ' · ENCERRADA' : '');
   contar(s); ultimos(s.ultimos || []);
   limparRes();
@@ -434,7 +449,7 @@ function confirmarManual() {
 function preEncerrar() {
   $('btEncerrar').disabled = true;
   chamar('encerrar', { sessao: st.ses.id }).then(function (r) {
-    $('fimTit').textContent = 'Encerrar chamada · ' + r.turma + ' · ' + r.turno;
+    $('fimTit').innerHTML = 'Encerrar chamada<br><span class="chip" data-turma="' + esc(r.turma) + '" style="font-size:.8em;margin-top:8px">' + esc(r.turma).replace(' ', '&nbsp;') + '</span> <span style="font-size:.8em">' + esc(r.turno) + '</span>';
     $('fEleg').textContent = r.elegiveis; $('fPres').textContent = r.presentes; $('fFalt').textContent = r.pendentes; $('fPerc').textContent = String(r.percentual).replace('.', ',') + '%';
     $('fListaP').innerHTML = (r.listaPresentes || []).map(function (a) { return '<li>' + esc(a.nome) + '</li>'; }).join('') || '<li>Ninguém.</li>';
     $('fListaF').innerHTML = (r.listaPendentes || []).map(function (a) { return '<li>' + esc(a.nome) + '</li>'; }).join('') || '<li>Ninguém: todos presentes.</li>';
