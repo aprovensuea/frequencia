@@ -341,6 +341,14 @@ function erro(id, msg) { var e = $(id); e.textContent = msg || ''; e.classList.t
 function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function dataBr(ymd) { var p = String(ymd).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ymd; }
+// "Terça-feira, 16 de dezembro de 2026" (horário de Manaus)
+function dataExtenso(ymd) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd))) return String(ymd || '');
+  var t = new Date(ymd + 'T12:00:00-04:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Manaus' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function horaDe(dh) { var m = String(dh || '').match(/(\d{2}):(\d{2})/); return m ? m[1] + 'h' + m[2] : ''; }
+function quandoAberta(c) { return dataExtenso(c.data) + (horaDe(c.abertaEm) ? ' \u00b7 aberta \u00e0s ' + horaDe(c.abertaEm) : ''); }
 
 // ---------- som ----------
 var ac = null;
@@ -411,7 +419,7 @@ function desenharOpcoes() {
 function carregarChamadas() {
   chamar('chamadas').then(function (l) {
     $('listaCham').innerHTML = l.length ? l.map(function (c) {
-      return '<li><div><span class="chip" data-turma="' + esc(c.turma) + '">' + esc(c.turma) + '</span> <b>' + esc(c.turno) + '</b><br><span style="color:var(--cinza)">' + dataBr(c.data) + (c.atividade ? ' · ' + esc(c.atividade) : '') + '</span></div>' +
+      return '<li><div><span class="chip" data-turma="' + esc(c.turma) + '">' + esc(c.turma) + '</span> <b>' + esc(c.turno) + '</b><br><span style="color:var(--cinza)">' + esc(quandoAberta(c)) + (c.atividade ? ' · ' + esc(c.atividade) : '') + '</span></div>' +
         '<span class="etq ' + (c.status === 'ABERTA' ? 'ab' : 'en') + '">' + esc(c.status) + '</span>' +
         '<button class="btn linha mini acao" type="button" data-s="' + esc(c.id) + '">' + (c.status === 'ABERTA' ? 'Continuar' : 'Ver') + '</button></li>';
     }).join('') : '<li>Nenhuma chamada ainda.</li>';
@@ -436,7 +444,7 @@ function entrarNaChamada(s) {
   st.ses = s; sessionStorage.setItem('freq_ses', s.id);
   $('chTit').innerHTML = '<span class="chip" data-turma="' + esc(s.turma) + '">' + esc(s.turma).replace(' ', '&nbsp;') + '</span>' + esc(s.turno);
   $('telaCham').setAttribute('data-turma', s.turma);
-  $('chSub').textContent = dataBr(s.data) + (s.atividade ? ' · ' + s.atividade : '') + (s.status !== 'ABERTA' ? ' · ENCERRADA' : '');
+  $('chSub').textContent = quandoAberta(s) + (s.atividade ? ' · ' + s.atividade : '') + (s.status !== 'ABERTA' ? ' · ENCERRADA' : '');
   contar(s); ultimos(s.ultimos || []);
   limparRes();
   $('btEncerrar').classList.toggle('oculto', s.status !== 'ABERTA');
@@ -601,7 +609,7 @@ function verAluno(m) {
 }
 function verChamada(id) {
   chamar('chamadaDetalhe', { sessao: id }).then(function (c) {
-    $('detRelTit').textContent = 'Lista de presença · ' + c.turma + ' · ' + c.turno; $('detRelSub').textContent = dataBr(c.data) + (c.atividade ? ' · ' + c.atividade : '') + ' · aberta por ' + c.abertaPor + ' · gerado em ' + new Date().toLocaleString('pt-BR');
+    $('detRelTit').textContent = 'Lista de presença · ' + c.turma + ' · ' + c.turno; $('detRelSub').textContent = quandoAberta(c) + (c.atividade ? ' · ' + c.atividade : '') + ' · aberta por ' + c.abertaPor + ' · gerado em ' + new Date().toLocaleString('pt-BR');
     var pres = c.lista.filter(function (x) { return x.status === 'PRESENTE'; }).length;
     $('detCorpo').innerHTML = '<div class="resumo"><div class="conta"><small>Na lista</small><b>' + c.lista.length + '</b></div><div class="conta p"><small>Presentes</small><b>' + pres + '</b></div><div class="conta f"><small>Faltas</small><b>' + c.lista.filter(function (x) { return x.status === 'FALTA'; }).length + '</b></div><div class="conta"><small>Situação</small><b style="font-size:20px">' + esc(c.status) + '</b></div></div>' +
       '<div class="rolar"><table class="tab"><tr><th>Cursista</th><th>Situação</th><th class="esconde">Horário</th><th>Justificativa</th><th class="no-print">Corrigir</th></tr>' + c.lista.map(function (x) { return '<tr><td>' + esc(x.nome) + '<br><small style="color:var(--cinza)">' + esc(x.matricula) + '</small></td><td><span class="nv ' + (x.status === 'PRESENTE' ? 'ok' : x.status === 'FALTA' ? 'alerta' : 'atencao') + '">' + esc(x.status) + '</span></td><td class="esconde">' + esc(x.hora ? String(x.hora).slice(11, 16) + ' · ' + x.tipo : '') + '</td><td>' + esc(x.just) + '</td><td class="no-print"><select class="corr" data-m="' + esc(x.matricula) + '" style="padding:6px;font-weight:700"><option value="">—</option><option>PRESENTE</option><option>FALTA</option><option>JUSTIFICADA</option></select></td></tr>'; }).join('') + '</table></div>' +
