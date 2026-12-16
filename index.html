@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#143c3c">
+<title>Central de Frequência · AprovENS</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#754696;--roxo-esc:#5b2d80;--verde:#127532;--verde-cl:#dff0df;--petroleo:#143c3c;--tinta:#1d2a29;--cinza:#3d5654;--linha:#d6dfdd;--fundo:#eef2f1;--vermelho:#a3221a;--verm-cl:#fde8e6;--amarelo:#8a5a00;--amar-cl:#fff1d6;--azul:#0f4d68;--azul-cl:#e2f1fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--tinta);font-family:Montserrat,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50;background:linear-gradient(90deg,#37a935 0 12.5%,#fab61e 0 25%,#f08221 0 37.5%,#754696 0 50%,#127532 0 62.5%,#64af2e 0 75%,#23a9e1 0 87.5%,#2692c0 0)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.05}
+button,input,select{font:inherit}
+.oculto{display:none!important}
+.topo{display:flex;align-items:center;gap:16px;padding:16px 22px 12px;background:#fff;border-bottom:1px solid var(--linha)}
+.topo img{height:40px}
+.topo h1{font-size:24px;color:var(--petroleo);margin-right:auto}
+.topo .quem{text-align:right;font-size:14px;font-weight:600;color:var(--cinza);line-height:1.35}
+.topo .quem b{color:var(--tinta)}
+.sair{border:2px solid var(--linha);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--tinta)}
+main{max-width:1280px;margin:0 auto;padding:22px}
+.card{background:#fff;border:1px solid var(--linha);padding:22px}
+.rot{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo-esc);margin:0 0 8px}
+input[type=text],input[type=email],input[type=date],input[type=password]{width:100%;padding:14px 16px;border:2px solid #b9c7c4;font-size:19px;font-weight:600;color:var(--tinta);background:#fff;border-radius:0}
+input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;padding:16px 26px;font-weight:800;font-size:19px;cursor:pointer;min-height:58px}
+.btn.prim{background:var(--roxo);color:#fff}.btn.prim:active{background:var(--roxo-esc)}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.linha{background:#fff;border:2px solid var(--tinta);color:var(--tinta)}
+.btn.perigo{background:var(--vermelho);color:#fff}
+.btn[disabled]{opacity:.55;cursor:wait}
+.erro{background:var(--verm-cl);color:var(--vermelho);border-left:6px solid var(--vermelho);padding:12px 14px;font-weight:700;margin-top:14px}
+/* login */
+.login{max-width:520px;margin:40px auto}
+.login h2{font-size:40px;color:var(--petroleo);margin:6px 0 4px}
+.login p{color:var(--cinza);font-weight:600;margin:0 0 22px;line-height:1.5}
+.login .campo{margin-bottom:16px}
+/* início */
+.grade2{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+@media (max-width:900px){.grade2{grid-template-columns:1fr}}
+.opcoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opcoes.dois{grid-template-columns:1fr 1fr}
+.op{border:2px solid #b9c7c4;background:#fff;padding:14px 10px;text-align:center;cursor:pointer;font-weight:700;color:var(--cinza);min-height:74px}
+.op b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--tinta);letter-spacing:.02em}
+.op.on{border-color:var(--roxo);background:#f3ecf9;box-shadow:inset 0 0 0 2px var(--roxo)}
+.op.on b{color:var(--roxo-esc)}
+.bloco{margin-bottom:22px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-weight:600}
+.lista li:last-child{border-bottom:0}
+.etq{font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 8px;text-transform:uppercase}
+.etq.ab{background:var(--verde-cl);color:#0d4f22}.etq.en{background:#eceeee;color:#3d4645}
+.lista .acao{margin-left:auto}
+.mini{padding:8px 14px;min-height:0;font-size:15px}
+/* chamada */
+.cham{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:960px){.cham{grid-template-columns:1fr}}
+.cab-ch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cab-ch h2{font-size:32px;color:var(--petroleo)}
+.cab-ch .sub{font-weight:700;color:var(--cinza)}
+.cab-ch .dir{margin-left:auto;display:flex;gap:10px}
+.cam{position:relative;background:#0b1514;aspect-ratio:4/3;overflow:hidden}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .mira{position:absolute;inset:14% 22%;border:4px solid rgba(255,255,255,.85);box-shadow:0 0 0 2000px rgba(0,0,0,.28)}
+.cam .aviso{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(11,21,20,.78);color:#fff;font-weight:700;font-size:17px}
+.cam .liga{position:absolute;inset:0;z-index:2;background:#0b1514;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px;font-weight:600}
+.cam.flash-ok{outline:8px solid #2fbf4f;outline-offset:-8px}.cam.flash-er{outline:8px solid #e0483d;outline-offset:-8px}
+.contas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.conta{background:#fff;border:1px solid var(--linha);padding:12px 14px}
+.conta small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.conta b{font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1.05}
+.conta.p b{color:var(--verde)}.conta.f b{color:var(--vermelho)}
+.barra-p{height:10px;background:#e2e8e6;margin-top:6px}.barra-p i{display:block;height:100%;background:var(--verde);width:0}
+.res{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:16px;border-left:10px solid var(--linha);background:#fff;min-height:196px;margin-bottom:14px}
+.res .foto{width:150px;height:190px;background:#e2e8e6 center/cover no-repeat;border:1px solid var(--linha)}
+.res .estado{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
+.res .nome{font-size:24px;font-weight:800;margin:8px 0 4px;line-height:1.2;text-transform:uppercase}
+.res .meta{font-weight:700;color:var(--cinza);font-size:17px}
+.res .msg{font-weight:600;margin-top:6px;color:var(--cinza)}
+.res.ok{border-color:var(--verde);background:var(--verde-cl)}.res.ok .estado{color:var(--verde)}
+.res.ja{border-color:var(--azul);background:var(--azul-cl)}.res.ja .estado{color:var(--azul)}
+.res.er{border-color:var(--vermelho);background:var(--verm-cl)}.res.er .estado{color:var(--vermelho)}
+.res.av{border-color:var(--amarelo);background:var(--amar-cl)}.res.av .estado{color:var(--amarelo)}
+.manual{display:flex;gap:10px;margin-bottom:14px}
+.manual input{flex:1}
+.ult h3{font-size:18px;color:var(--petroleo);margin-bottom:6px}
+.ult li{font-size:16px}
+.ult .hora{margin-left:auto;font-weight:800;color:var(--verde)}
+/* janelas */
+.veu{position:fixed;inset:0;background:rgba(11,21,20,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
+.jan{background:#fff;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:26px}
+.jan h2{font-size:30px;color:var(--petroleo);margin-bottom:12px}
+.jan .acoes{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 16px}
+.resumo .conta b{font-size:32px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duas ul{max-height:260px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;z-index:70}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="logo.png" alt="AprovENS">
+  <h1>Central de Frequência</h1>
+  <div class="quem oculto" id="quem"><b id="quemNome"></b><br><span id="quemPerfil"></span></div>
+  <button class="sair oculto" id="trocar" type="button">Trocar senha</button><button class="sair oculto" id="sair" type="button">Sair</button>
+</header>
+<main>
+  <!-- LOGIN -->
+  <section id="telaLogin" class="login card">
+    <span class="rot">Acesso da equipe</span>
+    <h2>Entrar</h2>
+    <p>Use o seu e-mail da UEA e a sua senha. No primeiro acesso, use o código que a coordenação entregou: você vai criar a sua senha em seguida.</p>
+    <div class="campo"><label class="rot" for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" placeholder="nome@uea.edu.br"></div>
+    <div class="campo"><label class="rot" for="lgCod">Senha (ou código do 1º acesso)</label><input id="lgCod" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+    <button class="btn prim" id="lgBtn" type="button" style="width:100%">Entrar</button>
+    <div class="erro oculto" id="lgErro"></div>
+  </section>
+
+  <!-- SENHA -->
+  <section id="telaSenha" class="login card oculto">
+    <span class="rot" id="snRot">Primeiro acesso</span>
+    <h2 id="snTit">Crie a sua senha</h2>
+    <p id="snTxt">Por segurança, troque o código temporário por uma senha só sua. Use pelo menos 8 caracteres, com letras e números. Não compartilhe com ninguém.</p>
+    <div class="campo oculto" id="snAtualBox"><label class="rot" for="snAtual">Senha atual</label><input id="snAtual" type="password" autocomplete="current-password"></div>
+    <div class="campo"><label class="rot" for="snNova">Senha nova</label><input id="snNova" type="password" autocomplete="new-password"></div>
+    <div class="campo"><label class="rot" for="snNova2">Repita a senha nova</label><input id="snNova2" type="password" autocomplete="new-password"></div>
+    <button class="btn prim" id="snBtn" type="button" style="width:100%">Salvar senha</button>
+    <button class="btn linha oculto" id="snVoltar" type="button" style="width:100%;margin-top:10px">Cancelar</button>
+    <div class="erro oculto" id="snErro"></div>
+  </section>
+
+  <!-- INÍCIO -->
+  <section id="telaInicio" class="oculto">
+    <div class="grade2">
+      <div class="card">
+        <div class="bloco"><span class="rot">Turma</span><div class="opcoes" id="opTurmas"></div></div>
+        <div class="bloco"><span class="rot">Turno</span><div class="opcoes dois" id="opTurnos"></div></div>
+        <div class="bloco"><label class="rot" for="inData">Data da aula</label><input id="inData" type="date"></div>
+        <div class="bloco"><label class="rot" for="inAtiv">Atividade ou aula (opcional)</label><input id="inAtiv" type="text" maxlength="120" placeholder="Ex.: Química — simulado"></div>
+        <button class="btn prim" id="btIniciar" type="button" style="width:100%">Iniciar chamada</button>
+        <div class="erro oculto" id="inErro"></div>
+      </div>
+      <div class="card">
+        <span class="rot">Chamadas recentes</span>
+        <ul class="lista" id="listaCham"><li>Carregando…</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA -->
+  <section id="telaCham" class="oculto">
+    <div class="cab-ch">
+      <h2 id="chTit"></h2><span class="sub" id="chSub"></span>
+      <div class="dir"><button class="btn linha mini" id="btVoltar" type="button">Trocar turma</button><button class="btn perigo mini" id="btEncerrar" type="button">Encerrar chamada</button></div>
+    </div>
+    <div class="cham">
+      <div>
+        <div class="cam" id="cam">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="mira"></div>
+          <div class="liga oculto" id="camLiga"><b style="font-size:20px">Câmera desligada</b><span id="camMsg">Toque para ligar a câmera e começar a leitura.</span><button class="btn prim" id="btCam" type="button">Ligar câmera</button></div>
+          <div class="aviso" id="camAviso">Aponte a câmera para o QR da carteirinha</div>
+        </div>
+      </div>
+      <div>
+        <div class="contas">
+          <div class="conta p"><small>Presentes</small><b id="nPres">0</b></div>
+          <div class="conta"><small>Elegíveis</small><b id="nEleg">0</b></div>
+          <div class="conta f"><small>Faltam</small><b id="nFalt">0</b></div>
+        </div>
+        <div class="barra-p" style="margin:-4px 0 14px"><i id="barraP"></i></div>
+        <div class="res" id="res"><div class="foto" id="resFoto"></div><div><div class="estado" id="resEst">Aguardando leitura</div><div class="nome" id="resNome"></div><div class="meta" id="resMeta"></div><div class="msg" id="resMsg">A presença é registrada sozinha a cada QR lido.</div></div></div>
+        <span class="rot">Esqueceu a carteirinha?</span>
+        <div class="manual"><input id="inManual" type="text" inputmode="numeric" placeholder="CPF ou nº de matrícula"><button class="btn verde" id="btManual" type="button">Buscar</button></div>
+        <div class="card ult"><h3>Últimos registrados</h3><ul class="lista" id="ultimos"><li>Ninguém ainda.</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- confirmação manual -->
+<div class="veu oculto" id="janManual"><div class="jan">
+  <h2>Confirmar presença</h2>
+  <div class="res" id="manRes" style="margin:0"><div class="foto" id="manFoto"></div><div><div class="nome" id="manNome"></div><div class="meta" id="manMeta"></div><div class="msg" id="manMsg"></div></div></div>
+  <p style="font-weight:600;color:var(--cinza)">Confira se a pessoa à sua frente é a da foto antes de confirmar.</p>
+  <div class="acoes"><button class="btn linha" id="manNao" type="button">Cancelar</button><button class="btn verde" id="manSim" type="button">Confirmar presença</button></div>
+</div></div>
+
+<!-- encerramento -->
+<div class="veu oculto" id="janFim"><div class="jan">
+  <h2 id="fimTit">Encerrar chamada</h2>
+  <div class="resumo">
+    <div class="conta"><small>Elegíveis</small><b id="fEleg">0</b></div>
+    <div class="conta p"><small>Presentes</small><b id="fPres">0</b></div>
+    <div class="conta f"><small>Faltosos</small><b id="fFalt">0</b></div>
+    <div class="conta"><small>Presença</small><b id="fPerc">0%</b></div>
+  </div>
+  <div class="duas"><div><span class="rot">Presentes</span><ul class="lista" id="fListaP"></ul></div><div><span class="rot">Ainda não identificados</span><ul class="lista" id="fListaF"></ul></div></div>
+  <p id="fimAviso" style="font-weight:700;color:var(--vermelho)">Ao confirmar, quem não foi identificado recebe FALTA nesta chamada.</p>
+  <div class="acoes"><button class="btn linha" id="fimNao" type="button">Voltar à chamada</button><button class="btn perigo" id="fimSim" type="button">Confirmar encerramento</button></div>
+</div></div>
+
+<script src="jsQR.js" defer></script>
+<script>
+// Endereço do servidor (Apps Script do Sistema de Matrículas). Trocar só se a implantação mudar.
+if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('bloqueado em moldura'); } // não roda dentro de outro site
+var API = 'https://script.google.com/macros/s/AKfycbxN6F0Sw6c2RxKlVlMCncq1yoTNWs85RQnwFq0eOx5Ni6zuzP2Z7ssCfAZYHnz5s9ew/exec';
+var $ = function (id) { return document.getElementById(id); };
+var st = { tok: sessionStorage.getItem('freq_tok') || '', ctx: null, turma: '', turno: '', ses: null, lendo: false, ultimoQr: '', ultimoT: 0, stream: null, det: null, manualTermo: '' };
+
+function chamar(acao, p) {
+  p = p || {}; p.acao = acao; p.tok = st.tok;
+  if (window.MOCK_API) return window.MOCK_API(p);
+  return fetch(API, { method: 'POST', body: JSON.stringify(p) }).then(function (r) { return r.json(); }).then(function (r) {
+    if (!r.ok) { if (r.erro === 'SESSAO_EXPIRADA') { sair(true); } if (r.erro === 'TROCAR_SENHA') { telaSenha(true); } throw new Error(r.erro === 'TROCAR_SENHA' ? 'Crie a sua senha para continuar.' : r.erro); }
+    return r.dados;
+  });
+}
+function mostra(id) { ['telaLogin', 'telaSenha', 'telaInicio', 'telaCham'].forEach(function (t) { $(t).classList.toggle('oculto', t !== id); }); }
+function erro(id, msg) { var e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
+function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function dataBr(ymd) { var p = String(ymd).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ymd; }
+
+// ---------- som ----------
+var ac = null;
+function bip(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    var notas = ok ? [[880, 0, .12], [1320, .12, .16]] : [[300, 0, .18], [220, .2, .22]];
+    notas.forEach(function (n) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = n[0]; o.type = ok ? 'sine' : 'square'; g.gain.value = ok ? .25 : .12; o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + n[1]); o.stop(ac.currentTime + n[1] + n[2]); });
+    if (navigator.vibrate) navigator.vibrate(ok ? 80 : [120, 60, 120]);
+  } catch (e) { /* sem som */ }
+}
+
+// ---------- login ----------
+function entrar() {
+  erro('lgErro'); $('lgBtn').disabled = true; $('lgBtn').textContent = 'Entrando…';
+  chamar('login', { email: $('lgEmail').value, codigo: $('lgCod').value }).then(function (d) {
+    st.tok = d.tok; sessionStorage.setItem('freq_tok', d.tok); localStorage.setItem('freq_email', $('lgEmail').value.trim());
+    $('lgCod').value = ''; if (d.trocar) telaSenha(true); else iniciar();
+  }).catch(function (e) { erro('lgErro', e.message); }).then(function () { $('lgBtn').disabled = false; $('lgBtn').textContent = 'Entrar'; });
+}
+function sair(expirou) {
+  if (st.tok && expirou !== true) { try { chamar('sair'); } catch (e) { /* */ } }
+  pararCamera(); st.tok = ''; st.ses = null; sessionStorage.removeItem('freq_tok'); sessionStorage.removeItem('freq_ses');
+  $('quem').classList.add('oculto'); $('sair').classList.add('oculto'); $('trocar').classList.add('oculto'); mostra('telaLogin');
+  if (expirou === true) erro('lgErro', 'Sua sessão expirou. Entre de novo.');
+}
+
+// ---------- senha ----------
+var obrigatoria = false;
+function telaSenha(primeiro) {
+  obrigatoria = !!primeiro; pararCamera();
+  $('snRot').textContent = primeiro ? 'Primeiro acesso' : 'Segurança';
+  $('snTit').textContent = primeiro ? 'Crie a sua senha' : 'Trocar senha';
+  $('snAtualBox').classList.toggle('oculto', !!primeiro); $('snVoltar').classList.toggle('oculto', !!primeiro);
+  ['snAtual', 'snNova', 'snNova2'].forEach(function (i) { $(i).value = ''; }); erro('snErro');
+  $('sair').classList.remove('oculto'); mostra('telaSenha');
+}
+function salvarSenha() {
+  erro('snErro');
+  var n = $('snNova').value;
+  if (n !== $('snNova2').value) return erro('snErro', 'As duas senhas não são iguais.');
+  if (n.length < 8 || !/[A-Za-z]/.test(n) || !/\d/.test(n)) return erro('snErro', 'Use pelo menos 8 caracteres, com letras e números.');
+  $('snBtn').disabled = true;
+  chamar('trocarSenha', { nova: n, atual: $('snAtual').value }).then(function () { toast('Senha salva.'); ['snAtual', 'snNova', 'snNova2'].forEach(function (i) { $(i).value = ''; }); iniciar(); })
+    .catch(function (e) { erro('snErro', e.message); }).then(function () { $('snBtn').disabled = false; });
+}
+
+// ---------- início ----------
+function iniciar() {
+  chamar('contexto').then(function (c) {
+    st.ctx = c;
+    $('quemNome').textContent = c.nome || c.email; $('quemPerfil').textContent = c.perfil + ' · ' + c.email;
+    $('quem').classList.remove('oculto'); $('sair').classList.remove('oculto'); $('trocar').classList.remove('oculto');
+    $('inData').value = c.hoje; $('inData').max = c.hoje;
+    st.turno = st.turno || c.turnoAgora;
+    if (!st.turma && c.turmas.length === 1) st.turma = c.turmas[0].turma;
+    desenharOpcoes();
+    var salva = sessionStorage.getItem('freq_ses');
+    if (salva) { retomar(salva); return; }
+    mostra('telaInicio'); carregarChamadas();
+  }).catch(function (e) { if (st.tok) { mostra('telaLogin'); erro('lgErro', e.message); } });
+}
+function desenharOpcoes() {
+  $('opTurmas').innerHTML = st.ctx.turmas.map(function (t) { return '<button type="button" class="op' + (st.turma === t.turma ? ' on' : '') + '" data-t="' + esc(t.turma) + '"><b>' + esc(t.turma) + '</b>' + t.elegiveis + ' ativos</button>'; }).join('');
+  $('opTurnos').innerHTML = st.ctx.turnos.map(function (t) { return '<button type="button" class="op' + (st.turno === t ? ' on' : '') + '" data-u="' + t + '"><b>' + t + '</b>' + (t === 'MANHÃ' ? 'a partir das 07h45' : 'até as 17h30') + '</button>'; }).join('');
+}
+function carregarChamadas() {
+  chamar('chamadas').then(function (l) {
+    $('listaCham').innerHTML = l.length ? l.map(function (c) {
+      return '<li><div><b>' + esc(c.turma) + ' · ' + esc(c.turno) + '</b><br><span style="color:var(--cinza)">' + dataBr(c.data) + (c.atividade ? ' · ' + esc(c.atividade) : '') + '</span></div>' +
+        '<span class="etq ' + (c.status === 'ABERTA' ? 'ab' : 'en') + '">' + esc(c.status) + '</span>' +
+        '<button class="btn linha mini acao" type="button" data-s="' + esc(c.id) + '">' + (c.status === 'ABERTA' ? 'Continuar' : 'Ver') + '</button></li>';
+    }).join('') : '<li>Nenhuma chamada ainda.</li>';
+  }).catch(function () { $('listaCham').innerHTML = '<li>Não foi possível carregar.</li>'; });
+}
+function abrirChamada() {
+  erro('inErro');
+  if (!st.turma) return erro('inErro', 'Escolha a turma.');
+  if (!st.turno) return erro('inErro', 'Escolha o turno.');
+  $('btIniciar').disabled = true; $('btIniciar').textContent = 'Abrindo…';
+  chamar('abrir', { turma: st.turma, turno: st.turno, data: $('inData').value, atividade: $('inAtiv').value }).then(function (s) {
+    if (s.jaExistia) toast('Esta chamada já existia: continuando de onde parou.');
+    entrarNaChamada(s);
+  }).catch(function (e) { erro('inErro', e.message); }).then(function () { $('btIniciar').disabled = false; $('btIniciar').textContent = 'Iniciar chamada'; });
+}
+function retomar(id) {
+  chamar('retomar', { sessao: id }).then(entrarNaChamada).catch(function (e) { sessionStorage.removeItem('freq_ses'); toast(e.message); mostra('telaInicio'); carregarChamadas(); });
+}
+
+// ---------- chamada ----------
+function entrarNaChamada(s) {
+  st.ses = s; sessionStorage.setItem('freq_ses', s.id);
+  $('chTit').textContent = s.turma + ' · ' + s.turno;
+  $('chSub').textContent = dataBr(s.data) + (s.atividade ? ' · ' + s.atividade : '') + (s.status !== 'ABERTA' ? ' · ENCERRADA' : '');
+  contar(s); ultimos(s.ultimos || []);
+  limparRes();
+  $('btEncerrar').classList.toggle('oculto', s.status !== 'ABERTA');
+  mostra('telaCham');
+  if (s.status === 'ABERTA') ligarCamera(); else { pararCamera(); $('camLiga').classList.remove('oculto'); $('camMsg').textContent = 'Esta chamada está encerrada. Só consulta.'; $('btCam').classList.add('oculto'); }
+}
+function contar(s) {
+  var p = s.presentes || 0, e = s.elegiveis || 0;
+  $('nPres').textContent = p; $('nEleg').textContent = e; $('nFalt').textContent = Math.max(e - p, 0);
+  $('barraP').style.width = (e ? Math.round(p / e * 100) : 0) + '%';
+}
+function ultimos(l) {
+  $('ultimos').innerHTML = l.length ? l.map(function (u) { return '<li><span>' + esc(u.nome) + '<br><small style="color:var(--cinza)">' + esc(u.matricula) + (u.tipo && u.tipo !== 'QR' ? ' · por ' + esc(u.tipo) : '') + '</small></span><span class="hora">' + esc(String(u.hora).slice(11, 16)) + '</span></li>'; }).join('') : '<li>Ninguém ainda.</li>';
+}
+function limparRes() { var r = $('res'); r.className = 'res'; $('resFoto').style.backgroundImage = ''; $('resEst').textContent = 'Aguardando leitura'; $('resNome').textContent = ''; $('resMeta').textContent = ''; $('resMsg').textContent = 'A presença é registrada sozinha a cada QR lido.'; }
+
+var ROT = { PRESENTE: ['ok', 'Presença registrada'], JA_REGISTRADO: ['ja', 'Já registrado'], DESLIGADA: ['er', 'Matrícula desligada'], NAO_IDENTIFICADA: ['er', 'Matrícula não identificada'], OUTRA_TURMA: ['av', 'Não pertence a esta turma'], ENCERRADA: ['av', 'Chamada encerrada'], ERRO: ['er', 'Erro de comunicação'] };
+function mostrarRes(r) {
+  var k = ROT[r.estado] || ROT.ERRO;
+  $('res').className = 'res ' + k[0];
+  $('resEst').textContent = k[1];
+  $('resFoto').style.backgroundImage = r.foto ? 'url("' + r.foto + '")' : '';
+  $('resNome').textContent = r.nome || '';
+  $('resMeta').textContent = r.matricula ? r.matricula + ' · ' + (r.turma || '') + (r.hora ? ' · ' + String(r.hora).slice(11, 16) : '') : '';
+  $('resMsg').textContent = r.estado === 'PRESENTE' ? '' : (r.msg || '');
+  var cam = $('cam'); cam.classList.remove('flash-ok', 'flash-er'); void cam.offsetWidth; cam.classList.add(r.estado === 'PRESENTE' ? 'flash-ok' : 'flash-er');
+  setTimeout(function () { cam.classList.remove('flash-ok', 'flash-er'); }, 700);
+  bip(r.estado === 'PRESENTE');
+  if (r.estado === 'PRESENTE') { st.ses.presentes = r.presentes; st.ses.elegiveis = r.elegiveis; contar(st.ses); st.ses.ultimos = [{ nome: r.nome, matricula: r.matricula, hora: r.hora, tipo: r.tipo }].concat(st.ses.ultimos || []).slice(0, 8); ultimos(st.ses.ultimos); }
+}
+function registrarQr(txt) {
+  var agora = Date.now();
+  if (st.lendo || (txt === st.ultimoQr && agora - st.ultimoT < 5000)) return; // evita ler o mesmo QR várias vezes seguidas
+  st.lendo = true; st.ultimoQr = txt; st.ultimoT = agora;
+  $('camAviso').textContent = 'Conferindo…';
+  chamar('registrar', { sessao: st.ses.id, qr: txt }).then(mostrarRes).catch(function (e) { mostrarRes({ estado: 'ERRO', msg: e.message + ' Tente de novo.' }); st.ultimoQr = ''; })
+    .then(function () { st.lendo = false; $('camAviso').textContent = 'Aponte a câmera para o QR da carteirinha'; });
+}
+
+// ---------- câmera e leitor ----------
+function ligarCamera() {
+  if (st.stream) return;
+  $('camLiga').classList.add('oculto');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { semCamera('Este navegador não libera a câmera. Use o Chrome no tablet.'); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (s) {
+    st.stream = s; var v = $('video'); v.srcObject = s; v.play();
+    if ('BarcodeDetector' in window) { try { st.det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { st.det = null; } }
+    lerQuadro();
+  }).catch(function (e) { semCamera(e.name === 'NotAllowedError' ? 'A câmera foi bloqueada. Toque no cadeado da barra de endereço e permita a câmera.' : 'Não foi possível abrir a câmera (' + e.name + ').'); });
+}
+function semCamera(msg) { $('camLiga').classList.remove('oculto'); $('btCam').classList.remove('oculto'); $('camMsg').textContent = msg; }
+function pararCamera() { if (st.stream) { st.stream.getTracks().forEach(function (t) { t.stop(); }); st.stream = null; } }
+var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+function lerQuadro() {
+  if (!st.stream) return;
+  var v = $('video');
+  var proximo = function () { setTimeout(function () { requestAnimationFrame(lerQuadro); }, 180); };
+  if (v.readyState < 2 || st.lendo) return proximo();
+  if (st.det) {
+    st.det.detect(v).then(function (cods) { if (cods.length) registrarQr(cods[0].rawValue); }).catch(function () { st.det = null; }).then(proximo);
+  } else if (window.jsQR) {
+    var w = 640, h = Math.round(640 * v.videoHeight / v.videoWidth) || 480;
+    cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h);
+    var c = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+    if (c && c.data) registrarQr(c.data);
+    proximo();
+  } else proximo();
+}
+
+// ---------- chamada manual ----------
+function buscarManual() {
+  var t = $('inManual').value.trim(); if (!t) return;
+  $('btManual').disabled = true;
+  chamar('registrar', { sessao: st.ses.id, termo: t }).then(function (r) {
+    if (r.estado !== 'CONFIRMAR') return mostrarRes(r);
+    st.manualTermo = t;
+    $('manFoto').style.backgroundImage = r.foto ? 'url("' + r.foto + '")' : '';
+    $('manNome').textContent = r.nome; $('manMeta').textContent = r.matricula + ' · ' + r.turma;
+    var av = r.situacao === 'DESLIGADA' ? 'Matrícula DESLIGADA.' : r.outraTurma ? 'Atenção: matrícula da turma ' + r.turma + '.' : r.jaRegistrado ? 'Já tem registro nesta chamada.' : '';
+    $('manMsg').textContent = av; $('manRes').className = 'res' + (av ? ' av' : '');
+    $('janManual').classList.remove('oculto');
+  }).catch(function (e) { mostrarRes({ estado: 'ERRO', msg: e.message }); }).then(function () { $('btManual').disabled = false; });
+}
+function confirmarManual() {
+  $('manSim').disabled = true;
+  chamar('registrar', { sessao: st.ses.id, termo: st.manualTermo, confirmar: true }).then(function (r) { $('janManual').classList.add('oculto'); $('inManual').value = ''; mostrarRes(r); })
+    .catch(function (e) { toast(e.message); }).then(function () { $('manSim').disabled = false; });
+}
+
+// ---------- encerrar ----------
+function preEncerrar() {
+  $('btEncerrar').disabled = true;
+  chamar('encerrar', { sessao: st.ses.id }).then(function (r) {
+    $('fimTit').textContent = 'Encerrar chamada · ' + r.turma + ' · ' + r.turno;
+    $('fEleg').textContent = r.elegiveis; $('fPres').textContent = r.presentes; $('fFalt').textContent = r.pendentes; $('fPerc').textContent = String(r.percentual).replace('.', ',') + '%';
+    $('fListaP').innerHTML = (r.listaPresentes || []).map(function (a) { return '<li>' + esc(a.nome) + '</li>'; }).join('') || '<li>Ninguém.</li>';
+    $('fListaF').innerHTML = (r.listaPendentes || []).map(function (a) { return '<li>' + esc(a.nome) + '</li>'; }).join('') || '<li>Ninguém: todos presentes.</li>';
+    $('janFim').classList.remove('oculto');
+  }).catch(function (e) { toast(e.message); }).then(function () { $('btEncerrar').disabled = false; });
+}
+function encerrar() {
+  $('fimSim').disabled = true; $('fimSim').textContent = 'Encerrando…';
+  chamar('encerrar', { sessao: st.ses.id, confirmar: true }).then(function (r) {
+    $('janFim').classList.add('oculto'); pararCamera(); sessionStorage.removeItem('freq_ses');
+    toast('Chamada encerrada: ' + r.presentes + ' presentes e ' + r.faltasGravadas + ' faltas.');
+    st.ses = null; mostra('telaInicio'); carregarChamadas();
+  }).catch(function (e) { toast(e.message); }).then(function () { $('fimSim').disabled = false; $('fimSim').textContent = 'Confirmar encerramento'; });
+}
+
+// ---------- eventos ----------
+$('lgBtn').onclick = entrar;
+$('snBtn').onclick = salvarSenha;
+$('trocar').onclick = function () { telaSenha(false); };
+$('snVoltar').onclick = function () { iniciar(); };
+$('lgCod').addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
+$('sair').onclick = function () { sair(false); };
+$('opTurmas').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) { st.turma = b.dataset.t; desenharOpcoes(); } };
+$('opTurnos').onclick = function (e) { var b = e.target.closest('[data-u]'); if (b) { st.turno = b.dataset.u; desenharOpcoes(); } };
+$('btIniciar').onclick = abrirChamada;
+$('listaCham').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b) retomar(b.dataset.s); };
+$('btVoltar').onclick = function () { pararCamera(); sessionStorage.removeItem('freq_ses'); st.ses = null; mostra('telaInicio'); carregarChamadas(); };
+$('btCam').onclick = ligarCamera;
+$('btManual').onclick = buscarManual;
+$('inManual').addEventListener('keydown', function (e) { if (e.key === 'Enter') buscarManual(); });
+$('manNao').onclick = function () { $('janManual').classList.add('oculto'); };
+$('manSim').onclick = confirmarManual;
+$('btEncerrar').onclick = preEncerrar;
+$('fimNao').onclick = function () { $('janFim').classList.add('oculto'); };
+$('fimSim').onclick = encerrar;
+document.addEventListener('visibilitychange', function () { if (document.hidden) pararCamera(); else if (st.ses && st.ses.status === 'ABERTA' && !$('telaCham').classList.contains('oculto')) ligarCamera(); });
+$('lgEmail').value = localStorage.getItem('freq_email') || '';
+// sai sozinho depois de 30 minutos sem tocar na tela (tablet compartilhado)
+var ultimoToque = Date.now();
+['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { ultimoToque = Date.now(); }, true); });
+setInterval(function () { if (st.tok && Date.now() - ultimoToque > 30 * 60000) { sair(false); erro('lgErro', 'Saímos por segurança depois de 30 minutos sem uso. Entre de novo.'); } }, 60000);
+if (st.tok) iniciar(); else mostra('telaLogin');
+</script>
+</body>
+</html>
