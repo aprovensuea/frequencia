@@ -83,6 +83,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .cam .aviso{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(11,21,20,.78);color:#fff;font-weight:700;font-size:17px}
 .cam .liga{position:absolute;inset:0;z-index:2;background:#0b1514;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px;font-weight:600}
 .cam.flash-ok{outline:8px solid #2fbf4f;outline-offset:-8px}.cam.flash-er{outline:8px solid #e0483d;outline-offset:-8px}
+.fila{background:var(--amar-cl);border-left:8px solid var(--amarelo);color:#5c3b00;font-weight:800;padding:12px 14px;margin-bottom:12px;font-size:16px}
 .contas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .conta{background:#fff;border:1px solid var(--linha);padding:12px 14px}
 .conta small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
@@ -195,7 +196,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
   .tab .num{text-align:left}
   .tab select{width:100%;padding:10px!important}
 }
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;z-index:70}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:calc(100vw - 32px);max-width:560px;text-align:center;line-height:1.35;background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;z-index:70}
 </style>
 </head>
 <body>
@@ -295,6 +296,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
         </div>
       </div>
       <div class="painel">
+        <div class="fila oculto" id="fila" role="status"></div>
         <div class="contas">
           <div class="conta p"><small>Presentes</small><b id="nPres">0</b></div>
           <div class="conta"><small>Elegíveis</small><b id="nEleg">0</b></div>
@@ -496,7 +498,7 @@ function entrarNaChamada(s) {
   $('chTit').innerHTML = '<span class="chip" data-turma="' + esc(s.turma) + '">' + esc(s.turma).replace(' ', '&nbsp;') + '</span>' + esc(s.turno);
   $('telaCham').setAttribute('data-turma', s.turma);
   $('chSub').textContent = quandoAberta(s) + (s.atividade ? ' · ' + s.atividade : '') + (s.status !== 'ABERTA' ? ' · ENCERRADA' : '');
-  contar(s); ultimos(s.ultimos || []);
+  contar(s); ultimos(s.ultimos || []); mostrarFila(); agendarFila(1500);
   limparRes();
   $('btEncerrar').classList.toggle('oculto', s.status !== 'ABERTA');
   mostra('telaCham');
@@ -512,7 +514,7 @@ function ultimos(l) {
 }
 function limparRes() { var r = $('res'); r.className = 'res'; $('resFoto').style.backgroundImage = ''; $('resEst').textContent = 'Aguardando leitura'; $('resNome').textContent = ''; $('resMeta').textContent = ''; $('resMsg').textContent = 'A presença é registrada sozinha a cada QR lido.'; }
 
-var ROT = { PRESENTE: ['ok', 'Presença registrada'], JA_REGISTRADO: ['ja', 'Já registrado'], DESLIGADA: ['er', 'Matrícula desligada'], NAO_IDENTIFICADA: ['er', 'Matrícula não identificada'], OUTRA_TURMA: ['av', 'Não pertence a esta turma'], ENCERRADA: ['av', 'Chamada encerrada'], ERRO: ['er', 'Erro de comunicação'] };
+var ROT = { PRESENTE: ['ok', 'Presença registrada'], JA_REGISTRADO: ['ja', 'Já registrado'], DESLIGADA: ['er', 'Matrícula desligada'], NAO_IDENTIFICADA: ['er', 'Matrícula não identificada'], OUTRA_TURMA: ['av', 'Não pertence a esta turma'], ENCERRADA: ['av', 'Chamada encerrada'], GUARDADA: ['av', 'Leitura guardada'], ERRO: ['er', 'Erro de comunicação'] };
 function mostrarRes(r) {
   var k = ROT[r.estado] || ROT.ERRO;
   $('res').className = 'res ' + k[0];
@@ -531,9 +533,47 @@ function registrarQr(txt) {
   if (st.lendo || (txt === st.ultimoQr && agora - st.ultimoT < 5000)) return; // evita ler o mesmo QR várias vezes seguidas
   st.lendo = true; st.ultimoQr = txt; st.ultimoT = agora;
   $('camAviso').textContent = 'Conferindo…';
-  chamar('registrar', { sessao: st.ses.id, qr: txt }).then(mostrarRes).catch(function (e) { mostrarRes({ estado: 'ERRO', msg: e.message + ' Tente de novo.' }); st.ultimoQr = ''; })
+  chamar('registrar', { sessao: st.ses.id, qr: txt }).then(function (r) {
+    if (r.estado === 'OCUPADO') { guardar(txt); mostrarRes({ estado: 'GUARDADA', msg: 'Sistema ocupado: a leitura ficou guardada e vai sozinha em instantes. Pode chamar o próximo.' }); } else mostrarRes(r);
+  }).catch(function (e) {
+    if (passageiro(e)) { guardar(txt); mostrarRes({ estado: 'GUARDADA', msg: 'Sem resposta do servidor: a leitura ficou guardada e vai sozinha quando a conexão voltar. Pode chamar o próximo.' }); }
+    else { mostrarRes({ estado: 'ERRO', msg: e.message + ' Tente de novo.' }); st.ultimoQr = ''; }
+  })
     .then(function () { st.lendo = false; $('camAviso').textContent = 'Aponte a câmera para o QR da carteirinha'; });
 }
+
+// ---------- leituras guardadas (nada se perde com rede ruim ou sistema ocupado) ----------
+// Ficam no aparelho, por chamada, e são reenviadas sozinhas. O servidor não duplica (quem já tem presença volta "já registrado").
+function passageiro(e) { return !e.doServidor || /tempo limite|bloqueio|muitos pedidos|simult|serviço|service|timed out|tente de novo|ocupado/i.test(e.message || ''); }
+function chaveFila(id) { return 'freq_fila_' + id; }
+function lerFila(id) { try { return JSON.parse(localStorage.getItem(chaveFila(id)) || '[]'); } catch (e) { return []; } }
+function gravarFila(id, f) { if (f.length) localStorage.setItem(chaveFila(id), JSON.stringify(f)); else localStorage.removeItem(chaveFila(id)); mostrarFila(); }
+function guardar(qr) { if (!st.ses) return; var f = lerFila(st.ses.id); if (f.indexOf(qr) < 0) f.push(qr); gravarFila(st.ses.id, f); agendarFila(1500); }
+function mostrarFila() {
+  var n = st.ses ? lerFila(st.ses.id).length : 0;
+  $('fila').classList.toggle('oculto', !n);
+  $('fila').textContent = n ? n + (n === 1 ? ' leitura guardada' : ' leituras guardadas') + ' sendo enviada' + (n === 1 ? '' : 's') + ' sozinha' + (n === 1 ? '' : 's') + '. Não feche esta tela.' : '';
+}
+var filaT = null, filaEspera = 2000;
+function agendarFila(ms) { clearTimeout(filaT); filaT = setTimeout(enviarFila, ms); }
+function enviarFila() {
+  if (!st.ses) return;
+  var id = st.ses.id, f = lerFila(id);
+  if (!f.length) { filaEspera = 2000; return; }
+  if (st.lendo) return agendarFila(800);
+  var qr = f[0];
+  chamar('registrar', { sessao: id, qr: qr }).then(function (r) {
+    if (r.estado === 'OCUPADO') { filaEspera = Math.min(filaEspera * 2, 30000); return; }
+    gravarFila(id, lerFila(id).filter(function (x) { return x !== qr; }));
+    filaEspera = 1200;
+    if (r.estado === 'PRESENTE' && st.ses && st.ses.id === id) { st.ses.presentes = r.presentes; st.ses.elegiveis = r.elegiveis; contar(st.ses); st.ses.ultimos = [{ nome: r.nome, matricula: r.matricula, hora: r.hora, tipo: r.tipo }].concat(st.ses.ultimos || []).slice(0, 8); ultimos(st.ses.ultimos); toast('Leitura guardada enviada: ' + r.nome); }
+    else if (r.estado !== 'JA_REGISTRADO' && r.estado !== 'PRESENTE') toast('Leitura guardada não entrou (' + (r.msg || r.estado) + ').');
+  }).catch(function (e) {
+    if (passageiro(e)) filaEspera = Math.min(filaEspera * 2, 30000);
+    else { gravarFila(id, lerFila(id).filter(function (x) { return x !== qr; })); toast('Leitura guardada não entrou: ' + e.message); }
+  }).then(function () { agendarFila(filaEspera); });
+}
+window.addEventListener('online', function () { filaEspera = 1000; agendarFila(500); });
 
 // ---------- câmera e leitor ----------
 function ligarCamera() {
@@ -587,6 +627,8 @@ function confirmarManual() {
 
 // ---------- encerrar ----------
 function preEncerrar() {
+  var pend = st.ses ? lerFila(st.ses.id).length : 0;
+  if (pend) { toast('Espere: ainda há ' + pend + (pend === 1 ? ' leitura guardada' : ' leituras guardadas') + ' sendo enviada' + (pend === 1 ? '' : 's') + '. Encerrar agora daria falta para quem já leu o QR.'); agendarFila(200); return; }
   $('btEncerrar').disabled = true;
   chamar('encerrar', { sessao: st.ses.id }).then(function (r) {
     $('fimTit').innerHTML = 'Encerrar chamada<br><span class="chip" data-turma="' + esc(r.turma) + '" style="font-size:.8em;margin-top:8px">' + esc(r.turma).replace(' ', '&nbsp;') + '</span> <span style="font-size:.8em">' + esc(r.turno) + '</span>';
