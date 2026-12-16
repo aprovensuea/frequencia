@@ -136,6 +136,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .rolar{overflow-x:auto}
 .acoesrel{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}
 .cab-rel{display:none}
+.jan .cab-rel{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--roxo);padding-bottom:10px;margin-bottom:14px}.jan .cab-rel img{height:30px}.jan .cab-rel h2{font-size:22px;color:var(--petroleo);margin:0}.jan .cab-rel small{display:block;font-weight:600;color:var(--cinza);font-size:12px;margin-top:4px}
 .cab-tab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.cab-tab h3{font-size:20px;color:var(--petroleo)}.cab-tab .acoesrel{margin:0}
 @media (max-width:960px){.filtros{grid-template-columns:1fr 1fr}.inds{grid-template-columns:repeat(2,1fr)}.graf{grid-template-columns:1fr}}
 @media (max-width:640px){.nav{padding:0 8px}.nav button{flex:1;padding:12px 6px;font-size:15px}.filtros{grid-template-columns:1fr}.tab .esconde{display:none}.barra{grid-template-columns:70px 1fr 50px}}
@@ -603,7 +604,9 @@ function verChamada(id) {
     $('detRelTit').textContent = 'Lista de presença · ' + c.turma + ' · ' + c.turno; $('detRelSub').textContent = dataBr(c.data) + (c.atividade ? ' · ' + c.atividade : '') + ' · aberta por ' + c.abertaPor + ' · gerado em ' + new Date().toLocaleString('pt-BR');
     var pres = c.lista.filter(function (x) { return x.status === 'PRESENTE'; }).length;
     $('detCorpo').innerHTML = '<div class="resumo"><div class="conta"><small>Na lista</small><b>' + c.lista.length + '</b></div><div class="conta p"><small>Presentes</small><b>' + pres + '</b></div><div class="conta f"><small>Faltas</small><b>' + c.lista.filter(function (x) { return x.status === 'FALTA'; }).length + '</b></div><div class="conta"><small>Situação</small><b style="font-size:20px">' + esc(c.status) + '</b></div></div>' +
-      '<div class="rolar"><table class="tab"><tr><th>Cursista</th><th>Situação</th><th class="esconde">Horário</th><th>Justificativa</th></tr>' + c.lista.map(function (x) { return '<tr><td>' + esc(x.nome) + '<br><small style="color:var(--cinza)">' + esc(x.matricula) + '</small></td><td><span class="nv ' + (x.status === 'PRESENTE' ? 'ok' : x.status === 'FALTA' ? 'alerta' : 'atencao') + '">' + esc(x.status) + '</span></td><td class="esconde">' + esc(x.hora ? String(x.hora).slice(11, 16) + ' · ' + x.tipo : '') + '</td><td>' + esc(x.just) + '</td></tr>'; }).join('') + '</table></div>';
+      '<div class="rolar"><table class="tab"><tr><th>Cursista</th><th>Situação</th><th class="esconde">Horário</th><th>Justificativa</th><th class="no-print">Corrigir</th></tr>' + c.lista.map(function (x) { return '<tr><td>' + esc(x.nome) + '<br><small style="color:var(--cinza)">' + esc(x.matricula) + '</small></td><td><span class="nv ' + (x.status === 'PRESENTE' ? 'ok' : x.status === 'FALTA' ? 'alerta' : 'atencao') + '">' + esc(x.status) + '</span></td><td class="esconde">' + esc(x.hora ? String(x.hora).slice(11, 16) + ' · ' + x.tipo : '') + '</td><td>' + esc(x.just) + '</td><td class="no-print"><select class="corr" data-m="' + esc(x.matricula) + '" style="padding:6px;font-weight:700"><option value="">—</option><option>PRESENTE</option><option>FALTA</option><option>JUSTIFICADA</option></select></td></tr>'; }).join('') + '</table></div>' +
+      (c.status === 'ENCERRADA' ? '<div class="no-print" style="margin-top:12px"><button class="btn linha mini" type="button" id="btReabrir">Reabrir esta chamada</button></div>' : '');
+    st.detSessao = c.id;
     $('janDet').classList.remove('oculto');
   }).catch(function (e) { toast(e.message); });
 }
@@ -639,6 +642,18 @@ $('fNivel').onchange = tabelaAlunos;
 $('tabAlunos').onclick = function (e) { var r = e.target.closest('[data-m]'); if (r) verAluno(r.dataset.m); };
 $('tabCham').onclick = function (e) { var r = e.target.closest('[data-s]'); if (r) verChamada(r.dataset.s); };
 $('detFechar').onclick = function () { $('janDet').classList.add('oculto'); };
+$('detCorpo').addEventListener('change', function (e) {
+  var sel = e.target.closest('select.corr'); if (!sel || !sel.value) return;
+  var j = window.prompt('Justificativa da correção para ' + sel.dataset.m + ' (' + sel.value + '):', '');
+  if (!j) { sel.value = ''; return; }
+  chamar('corrigir', { sessao: st.detSessao, matricula: sel.dataset.m, status: sel.value, justificativa: j }).then(function () { toast('Correção registrada.'); verChamada(st.detSessao); carregarPainel(); }).catch(function (err) { sel.value = ''; toast(err.message); });
+});
+$('detCorpo').addEventListener('click', function (e) {
+  if (!e.target.closest('#btReabrir')) return;
+  var j = window.prompt('Motivo da reabertura (as faltas automáticas saem; presenças e correções ficam):', '');
+  if (!j) return;
+  chamar('reabrir', { sessao: st.detSessao, justificativa: j }).then(function () { toast('Chamada reaberta.'); $('janDet').classList.add('oculto'); carregarPainel(); }).catch(function (err) { toast(err.message); });
+});
 $('detPdf').onclick = function () { imprimir(true); };
 $('pdfGeral').onclick = function () { imprimir(false); };
 $('csvAlunos').onclick = function () { if (!P) return; baixarCsv('frequencia-cursistas.csv', [['Matrícula', 'Nome', 'Turma', 'Situação da matrícula', 'Aulas', 'Presenças', 'Faltas', 'Justificadas', 'Frequência (%)', 'Nível']].concat(alunosFiltrados().map(function (a) { return [a.matricula, a.nome, a.turma, a.situacao, a.aulas, a.presencas, a.faltas, a.justificadas, a.pct == null ? '' : String(a.pct).replace('.', ','), NV[a.nivel]]; }))); };
