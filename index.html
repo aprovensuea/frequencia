@@ -350,14 +350,43 @@ var st = { tok: sessionStorage.getItem('freq_tok') || '', ctx: null, turma: '', 
 function chamar(acao, p) {
   p = p || {}; p.acao = acao; p.tok = st.tok;
   if (window.MOCK_API) return window.MOCK_API(p);
-  return fetch(API, { method: 'POST', body: JSON.stringify(p) }).then(function (r) { return r.json(); }).then(function (r) {
-    if (!r.ok) { if (r.erro === 'SESSAO_EXPIRADA') { sair(true); } if (r.erro === 'TROCAR_SENHA') { telaSenha(true); } throw new Error(r.erro === 'TROCAR_SENHA' ? 'Crie a sua senha para continuar.' : r.erro); }
+  return fetch(API, { method: 'POST', body: JSON.stringify(p) }).then(function (r) {
+    return r.json().catch(function () { relatar(acao, 'Resposta inválida do servidor (HTTP ' + r.status + ')'); throw new Error('O servidor não respondeu direito. Tente de novo em alguns segundos.'); });
+  }, function (e) { relatar(acao, 'Sem conexão com o servidor: ' + (e && e.message)); throw new Error('Sem conexão com o servidor. Confira a internet do aparelho e tente de novo.'); }).then(function (r) {
+    if (!r.ok) { if (r.erro === 'SESSAO_EXPIRADA') { sair(true); } if (r.erro === 'TROCAR_SENHA') { telaSenha(true); } var er = new Error(r.erro === 'TROCAR_SENHA' ? 'Crie a sua senha para continuar.' : r.erro); er.doServidor = true; throw er; }
     return r.dados;
   });
 }
 function mostra(id) { ['telaLogin', 'telaSenha', 'telaInicio', 'telaCham', 'telaPain'].forEach(function (t) { $(t).classList.toggle('oculto', t !== id); }); }
 function erro(id, msg) { var e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
 function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+// Cockpit de erros: falhas desta página (rede, câmera, defeito no código) vão para a aba "Cockpit de erros" da planilha.
+// Sem internet, a falha fica guardada no aparelho e é enviada quando a conexão voltar.
+var RELATOS = 'freq_relatos';
+function relatar(onde, msg, detalhe, grav) {
+  try {
+    var fila = JSON.parse(localStorage.getItem(RELATOS) || '[]');
+    fila.push({ onde: String(onde || 'página'), msg: String(msg || '').slice(0, 400), detalhe: String(detalhe || '').slice(0, 400), gravidade: grav || 'ERRO', ua: navigator.userAgent.slice(0, 150), quando: new Date().toLocaleString('pt-BR', { timeZone: 'America/Manaus' }) });
+    localStorage.setItem(RELATOS, JSON.stringify(fila.slice(-20)));
+    setTimeout(enviarRelatos, 300);
+  } catch (e) { /* */ }
+}
+function enviarRelatos() {
+  if (window.MOCK_API || enviarRelatos.ocupado) return;
+  var fila; try { fila = JSON.parse(localStorage.getItem(RELATOS) || '[]'); } catch (e) { fila = []; }
+  if (!fila.length) return;
+  enviarRelatos.ocupado = true;
+  var r = fila[0];
+  var p = { acao: 'erroCliente', onde: r.onde, msg: r.msg, detalhe: (r.detalhe ? r.detalhe + ' · ' : '') + 'aconteceu em ' + r.quando, gravidade: r.gravidade, ua: r.ua, email: localStorage.getItem('freq_email') || '', tok: st.tok };
+  fetch(API, { method: 'POST', body: JSON.stringify(p) }).then(function (x) { return x.json(); }).then(function () {
+    var f2 = JSON.parse(localStorage.getItem(RELATOS) || '[]'); f2.shift(); localStorage.setItem(RELATOS, JSON.stringify(f2));
+    enviarRelatos.ocupado = false; if (f2.length) setTimeout(enviarRelatos, 500);
+  }).catch(function () { enviarRelatos.ocupado = false; });
+}
+window.addEventListener('error', function (ev) { relatar('página', ev.message, (ev.filename || '').split('/').pop() + ':' + (ev.lineno || '') + ' ' + ((ev.error && ev.error.stack) || '')); });
+window.addEventListener('unhandledrejection', function (ev) { var r = ev.reason || {}; if (r.doServidor) return; relatar('página', r.message || String(r), r.stack || ''); });
+window.addEventListener('online', enviarRelatos);
+setTimeout(enviarRelatos, 2000);
 // rótulos das colunas em cada célula (no celular a tabela vira cartão e mostra o rótulo acima do valor)
 function rotular(t) { if (!t.rows.length) return; var hs = [].map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); }); for (var i = 1; i < t.rows.length; i++) [].forEach.call(t.rows[i].cells, function (c, j) { if (!c.hasAttribute('data-r') && !c.hasAttribute('colspan')) c.setAttribute('data-r', hs[j] || ''); }); }
 new MutationObserver(function () { [].forEach.call(document.querySelectorAll('table.tab'), rotular); }).observe(document.body, { childList: true, subtree: true });
@@ -517,7 +546,7 @@ function ligarCamera() {
     lerQuadro();
   }).catch(function (e) { semCamera(e.name === 'NotAllowedError' ? 'A câmera foi bloqueada. Toque no cadeado da barra de endereço e permita a câmera.' : 'Não foi possível abrir a câmera (' + e.name + ').'); });
 }
-function semCamera(msg) { $('camLiga').classList.remove('oculto'); $('btCam').classList.remove('oculto'); $('camMsg').textContent = msg; }
+function semCamera(msg) { relatar('câmera', msg, navigator.userAgent, 'AVISO'); $('camLiga').classList.remove('oculto'); $('btCam').classList.remove('oculto'); $('camMsg').textContent = msg; }
 function pararCamera() { if (st.stream) { st.stream.getTracks().forEach(function (t) { t.stop(); }); st.stream = null; } }
 var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
 function lerQuadro() {
