@@ -109,6 +109,48 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .resumo .conta b{font-size:32px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duas ul{max-height:260px;overflow:auto}
+/* navegação e painéis */
+.nav{display:flex;gap:0;background:#fff;border-bottom:1px solid var(--linha);padding:0 22px}
+.nav button{border:0;background:none;padding:14px 18px;font-weight:800;font-size:16px;color:var(--cinza);cursor:pointer;border-bottom:4px solid transparent}
+.nav button.on{color:var(--roxo-esc);border-bottom-color:var(--roxo)}
+.filtros{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}
+.filtros select,.filtros input{width:100%;padding:12px;border:2px solid #b9c7c4;font-size:16px;font-weight:600;background:#fff;border-radius:0;color:var(--tinta)}
+.inds{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.inds .conta b{font-size:34px}.inds .conta.al b{color:var(--vermelho)}.inds .conta.at b{color:var(--amarelo)}
+.graf{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.graf .card h3{font-size:18px;color:var(--petroleo);margin-bottom:12px}
+.barras{display:flex;flex-direction:column;gap:10px}
+.barra{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.barra .trilho{height:22px;background:#e2e8e6;position:relative}.barra .trilho i{position:absolute;left:0;top:0;bottom:0;background:var(--tc,var(--verde))}
+.barra .trilho .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--vermelho)}
+.barra b{text-align:right}
+.pf{display:flex;height:34px;font-weight:800;color:#fff;font-size:14px}.pf span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:700;font-size:14px;color:var(--cinza)}.legenda i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.tab{width:100%;border-collapse:collapse;font-size:15px}
+.tab th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);padding:10px 8px;border-bottom:2px solid var(--linha)}
+.tab td{padding:10px 8px;border-bottom:1px solid var(--linha);font-weight:600;vertical-align:middle}
+.tab tr.clic{cursor:pointer}.tab tr.clic:hover td{background:#f5f0fa}
+.tab .num{text-align:right;white-space:nowrap}
+.nv{font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 8px;text-transform:uppercase;white-space:nowrap}
+.nv.alerta{background:var(--verm-cl);color:var(--vermelho)}.nv.atencao{background:var(--amar-cl);color:var(--amarelo)}.nv.ok{background:var(--verde-cl);color:#0d4f22}.nv.desligada,.nv.sem{background:#eceeee;color:#3d4645}
+.rolar{overflow-x:auto}
+.acoesrel{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}
+.cab-rel{display:none}
+.cab-tab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.cab-tab h3{font-size:20px;color:var(--petroleo)}.cab-tab .acoesrel{margin:0}
+@media (max-width:960px){.filtros{grid-template-columns:1fr 1fr}.inds{grid-template-columns:repeat(2,1fr)}.graf{grid-template-columns:1fr}}
+@media (max-width:640px){.nav{padding:0 8px}.nav button{flex:1;padding:12px 6px;font-size:15px}.filtros{grid-template-columns:1fr}.tab .esconde{display:none}.barra{grid-template-columns:70px 1fr 50px}}
+/* impressão / PDF */
+@page{size:A4;margin:14mm 12mm 16mm;@bottom-left{content:"AprovENS · UEA/ENS · Central de Frequência";font:600 9pt Montserrat,Arial,sans-serif;color:#3d5654}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:600 9pt Montserrat,Arial,sans-serif;color:#3d5654}}
+@media print{
+  html,body{background:#fff!important}.rolar{overflow:visible!important}.tab td,.tab th{padding:6px 6px}.tab td small{font-size:8pt}
+  .topo,.nav,.filtros,.acoesrel,.no-print,#telaCham,#telaInicio,#telaLogin,#telaSenha,.toast{display:none!important}
+  main{padding:0;max-width:none}.card{border:1px solid #cfd8d6;break-inside:avoid}
+  .cab-rel{display:flex!important;align-items:center;gap:14px;border-bottom:3px solid #754696;padding-bottom:10px;margin-bottom:14px}
+  .cab-rel img{height:34px}.cab-rel h2{font-size:20px}.cab-rel small{display:block;font-weight:600;color:#3d5654;font-size:11px;margin-top:4px}
+  .inds{grid-template-columns:repeat(5,1fr)}.graf{grid-template-columns:1fr 1fr}.tab{font-size:9.5pt}.tab tr{break-inside:avoid}
+  body.imprime-jan main{display:none}body.imprime-jan .veu{position:static;background:none;padding:0}body.imprime-jan .veu.oculto{display:none!important}body.imprime-jan .jan{max-height:none;overflow:visible;box-shadow:none;padding:0}
+  .graf .barra .trilho i,.pf span,.nv,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 /* tablet em pé e celular: nome do monitor numa linha só, embaixo */
 @media (max-width:900px){
   .topo{flex-wrap:wrap;gap:8px 12px;padding:12px 16px 10px}
@@ -144,6 +186,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
   <div class="quem oculto" id="quem"><b id="quemNome"></b><br><span id="quemPerfil"></span></div>
   <button class="sair oculto" id="trocar" type="button">Trocar senha</button><button class="sair oculto" id="sair" type="button">Sair</button>
 </header>
+<nav class="nav oculto" id="nav"><button type="button" class="on" data-v="chamada">Chamada</button><button type="button" data-v="paineis">Painéis e relatórios</button></nav>
 <main>
   <!-- LOGIN -->
   <section id="telaLogin" class="login card">
@@ -187,6 +230,35 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
     </div>
   </section>
 
+  <!-- PAINÉIS -->
+  <section id="telaPain" class="oculto">
+    <div class="cab-rel"><img src="logo.png" alt=""><div><h2 id="relTit">Relatório de frequência</h2><small id="relSub"></small></div></div>
+    <div class="filtros card">
+      <div><label class="rot" for="fTurma">Turma</label><select id="fTurma"></select></div>
+      <div><label class="rot" for="fTurno">Turno</label><select id="fTurno"><option value="">Manhã e tarde</option><option>MANHÃ</option><option>TARDE</option></select></div>
+      <div><label class="rot" for="fDe">De</label><input id="fDe" type="date"></div>
+      <div><label class="rot" for="fAte">Até</label><input id="fAte" type="date"></div>
+      <button class="btn prim" id="fBtn" type="button">Atualizar</button>
+    </div>
+    <div class="inds" id="inds"></div>
+    <div class="graf">
+      <div class="card"><h3>Frequência por turma</h3><div class="barras" id="gTurma"></div></div>
+      <div class="card"><h3>Presença × falta</h3><div id="gPF"></div></div>
+      <div class="card"><h3>Frequência por turno</h3><div class="barras" id="gTurno"></div></div>
+      <div class="card"><h3>Evolução por mês</h3><div class="barras" id="gMes"></div></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+ <div class="cab-tab"><h3>Cursistas</h3>
+      <div class="acoesrel"><select id="fNivel" style="padding:10px;border:2px solid #b9c7c4;font-weight:700"><option value="">Todos os cursistas</option><option value="alerta">Só em alerta</option><option value="atencao">Só em atenção</option><option value="desligada">Só desligados</option><option value="faltas">Com faltas</option></select>
+        <button class="btn linha mini" id="csvAlunos" type="button">Baixar planilha (CSV)</button><button class="btn prim mini" id="pdfGeral" type="button">Salvar PDF</button></div></div>
+      <div class="rolar"><table class="tab" id="tabAlunos"></table></div>
+    </div>
+    <div class="card">
+      <div class="cab-tab"><h3>Chamadas realizadas</h3><div class="acoesrel"><button class="btn linha mini" id="csvCham" type="button">Baixar planilha (CSV)</button></div></div>
+      <div class="rolar"><table class="tab" id="tabCham"></table></div>
+    </div>
+  </section>
+
   <!-- CHAMADA -->
   <section id="telaCham" class="oculto">
     <div class="cab-ch">
@@ -217,6 +289,13 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
     </div>
   </section>
 </main>
+
+<!-- histórico do cursista / lista da chamada -->
+<div class="veu oculto" id="janDet"><div class="jan" style="max-width:860px">
+  <div class="cab-rel"><img src="logo.png" alt=""><div><h2 id="detRelTit"></h2><small id="detRelSub"></small></div></div>
+  <div id="detCorpo"></div>
+  <div class="acoes no-print"><button class="btn linha" id="detFechar" type="button">Fechar</button><button class="btn prim" id="detPdf" type="button">Salvar PDF</button></div>
+</div></div>
 
 <!-- confirmação manual -->
 <div class="veu oculto" id="janManual"><div class="jan">
@@ -256,7 +335,7 @@ function chamar(acao, p) {
     return r.dados;
   });
 }
-function mostra(id) { ['telaLogin', 'telaSenha', 'telaInicio', 'telaCham'].forEach(function (t) { $(t).classList.toggle('oculto', t !== id); }); }
+function mostra(id) { ['telaLogin', 'telaSenha', 'telaInicio', 'telaCham', 'telaPain'].forEach(function (t) { $(t).classList.toggle('oculto', t !== id); }); }
 function erro(id, msg) { var e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
 function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -284,7 +363,7 @@ function entrar() {
 function sair(expirou) {
   if (st.tok && expirou !== true) { try { chamar('sair'); } catch (e) { /* */ } }
   pararCamera(); st.tok = ''; st.ses = null; sessionStorage.removeItem('freq_tok'); sessionStorage.removeItem('freq_ses');
-  $('quem').classList.add('oculto'); $('sair').classList.add('oculto'); $('trocar').classList.add('oculto'); mostra('telaLogin');
+  $('quem').classList.add('oculto'); $('sair').classList.add('oculto'); $('trocar').classList.add('oculto'); $('nav').classList.add('oculto'); mostra('telaLogin');
   if (expirou === true) erro('lgErro', 'Sua sessão expirou. Entre de novo.');
 }
 
@@ -314,6 +393,7 @@ function iniciar() {
     st.ctx = c;
     $('quemNome').textContent = c.nome || c.email; $('quemPerfil').textContent = c.perfil + ' · ' + c.email;
     $('quem').classList.remove('oculto'); $('sair').classList.remove('oculto'); $('trocar').classList.remove('oculto');
+    $('nav').classList.toggle('oculto', ['ADMINISTRADOR', 'COORDENADOR'].indexOf(c.perfil) < 0); navOn('chamada');
     $('inData').value = c.hoje; $('inData').max = c.hoje;
     st.turno = st.turno || c.turnoAgora;
     if (!st.turma && c.turmas.length === 1) st.turma = c.turmas[0].turma;
@@ -465,6 +545,74 @@ function encerrar() {
   }).catch(function (e) { toast(e.message); }).then(function () { $('fimSim').disabled = false; $('fimSim').textContent = 'Confirmar encerramento'; });
 }
 
+// ---------- painéis ----------
+var COR = { 'SIS 1': '#127532', 'SIS 2': '#f08221', 'SIS 3': '#1b6fa0', 'Macro': '#754696', 'MANHÃ': '#2692c0', 'TARDE': '#f08221' };
+var P = null;
+function navOn(v) { [].forEach.call($('nav').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.v === v); }); }
+function abrirPaineis() {
+  pararCamera(); navOn('paineis'); mostra('telaPain');
+  if (!$('fTurma').options.length) $('fTurma').innerHTML = '<option value="">Todas as turmas</option>' + st.ctx.turmas.map(function (t) { return '<option>' + esc(t.turma) + '</option>'; }).join('');
+  carregarPainel();
+}
+function fmtPct(v) { return v == null ? '—' : String(v).replace('.', ',') + '%'; }
+function barras(lista, lim) {
+  if (!lista.length) return '<p style="color:var(--cinza);font-weight:600">Sem chamadas encerradas no período.</p>';
+  return lista.map(function (g) { var c = COR[g.chave] || 'var(--verde)'; var rot = /^\d{4}-\d{2}$/.test(g.chave) ? g.chave.slice(5) + '/' + g.chave.slice(2, 4) : g.chave;
+    return '<div class="barra"><span>' + esc(rot) + '</span><div class="trilho" style="--tc:' + c + '"><i style="width:' + (g.pct || 0) + '%"></i><span class="lim" style="left:' + lim + '%"></span></div><b>' + fmtPct(g.pct) + '</b></div>'; }).join('');
+}
+function filtrosAtuais() { return { turma: $('fTurma').value, turno: $('fTurno').value, de: $('fDe').value, ate: $('fAte').value }; }
+function descFiltro(f) { return (f.turma || 'Todas as turmas') + ' · ' + (f.turno || 'manhã e tarde') + ' · ' + (f.de || f.ate ? 'de ' + (f.de ? dataBr(f.de) : 'início') + ' a ' + (f.ate ? dataBr(f.ate) : 'hoje') : 'todo o período'); }
+function carregarPainel() {
+  $('fBtn').disabled = true; $('fBtn').textContent = 'Carregando…';
+  chamar('painel', filtrosAtuais()).then(function (d) {
+    P = d; var i = d.indicadores, L = d.limites;
+    $('inds').innerHTML = [['Matrículas', i.matriculas], ['Ativas', i.ativas], ['Desligadas', i.desligadas], ['Turmas', i.turmas], ['Chamadas', i.chamadas], ['Presenças', i.presencas], ['Faltas', i.faltas], ['Justificadas', i.justificadas], ['Frequência geral', fmtPct(i.pct)], ['Em alerta (<' + L.alerta + '%)', i.emAlerta, 'al']]
+      .map(function (x) { return '<div class="conta ' + (x[2] || '') + '"><small>' + esc(x[0]) + '</small><b>' + x[1] + '</b></div>'; }).join('');
+    $('gTurma').innerHTML = barras(d.porTurma, L.alerta); $('gTurno').innerHTML = barras(d.porTurno, L.alerta); $('gMes').innerHTML = barras(d.porMes, L.alerta);
+    var t = i.presencas + i.faltas + i.justificadas;
+    $('gPF').innerHTML = t ? '<div class="pf"><span style="background:#127532;width:' + (i.presencas / t * 100) + '%">' + i.presencas + '</span><span style="background:#8a5a00;width:' + (i.justificadas / t * 100) + '%">' + (i.justificadas || '') + '</span><span style="background:#a3221a;width:' + (i.faltas / t * 100) + '%">' + i.faltas + '</span></div><div class="legenda"><span><i style="background:#127532"></i>Presenças</span><span><i style="background:#8a5a00"></i>Justificadas</span><span><i style="background:#a3221a"></i>Faltas</span><span><i style="background:#a3221a;width:2px"></i>linha vermelha = ' + L.alerta + '%</span></div>' : '<p style="color:var(--cinza);font-weight:600">Sem chamadas encerradas no período.</p>';
+    tabelaAlunos(); tabelaChamadas();
+    $('relTit').textContent = 'Relatório de frequência'; $('relSub').textContent = descFiltro(d.filtro) + ' · gerado em ' + new Date().toLocaleString('pt-BR');
+  }).catch(function (e) { toast(e.message); }).then(function () { $('fBtn').disabled = false; $('fBtn').textContent = 'Atualizar'; });
+}
+var NV = { alerta: 'Alerta', atencao: 'Atenção', ok: 'Regular', desligada: 'Desligada', 'sem aulas': 'Sem aulas' };
+function alunosFiltrados() { var n = $('fNivel').value; return (P ? P.alunos : []).filter(function (a) { return !n || (n === 'faltas' ? a.faltas > 0 : a.nivel === n); }); }
+function tabelaAlunos() {
+  var l = alunosFiltrados();
+  $('tabAlunos').innerHTML = '<tr><th>Cursista</th><th>Turma</th><th class="num esconde">Aulas</th><th class="num esconde">Presenças</th><th class="num">Faltas</th><th class="num">Frequência</th><th>Situação</th></tr>' +
+    (l.length ? l.map(function (a) { return '<tr class="clic" data-m="' + esc(a.matricula) + '"><td>' + esc(a.nome) + '<br><small style="color:var(--cinza)">' + esc(a.matricula) + '</small></td><td><span class="chip" data-turma="' + esc(a.turma) + '">' + esc(a.turma).replace(' ', '&nbsp;') + '</span></td><td class="num esconde">' + a.aulas + '</td><td class="num esconde">' + a.presencas + '</td><td class="num">' + a.faltas + (a.justificadas ? ' <small>(+' + a.justificadas + ' just.)</small>' : '') + '</td><td class="num"><b>' + fmtPct(a.pct) + '</b></td><td><span class="nv ' + (a.nivel === 'sem aulas' ? 'sem' : a.nivel) + '">' + NV[a.nivel] + '</span></td></tr>'; }).join('') : '<tr><td colspan="7">Ninguém neste filtro.</td></tr>');
+}
+function tabelaChamadas() {
+  var l = P ? P.chamadas : [];
+  $('tabCham').innerHTML = '<tr><th>Data</th><th>Turma</th><th>Turno</th><th class="esconde">Atividade</th><th class="num">Presentes</th><th class="num">Faltosos</th><th class="num">%</th></tr>' +
+    (l.length ? l.map(function (c) { return '<tr class="clic" data-s="' + esc(c.id) + '"><td>' + dataBr(c.data) + '</td><td><span class="chip" data-turma="' + esc(c.turma) + '">' + esc(c.turma).replace(' ', '&nbsp;') + '</span></td><td>' + esc(c.turno) + '</td><td class="esconde">' + esc(c.atividade) + '</td><td class="num">' + c.presentes + '</td><td class="num">' + c.faltosos + '</td><td class="num">' + fmtPct(c.elegiveis ? Math.round(c.presentes / c.elegiveis * 1000) / 10 : null) + '</td></tr>'; }).join('') : '<tr><td colspan="7">Nenhuma chamada encerrada neste filtro.</td></tr>');
+}
+function verAluno(m) {
+  var f = filtrosAtuais();
+  chamar('aluno', { matricula: m, turno: f.turno, de: f.de, ate: f.ate }).then(function (a) {
+    $('detRelTit').textContent = 'Frequência individual · ' + a.nome; $('detRelSub').textContent = a.matricula + ' · ' + a.turma + ' · ' + descFiltro({ turno: f.turno, de: f.de, ate: f.ate, turma: a.turma }) + ' · gerado em ' + new Date().toLocaleString('pt-BR');
+    var nivel = a.situacao === 'DESLIGADA' ? 'desligada' : a.pct == null ? 'sem' : a.pct < a.limites.alerta ? 'alerta' : a.pct < a.limites.atencao ? 'atencao' : 'ok';
+    $('detCorpo').innerHTML = '<div class="res" style="margin:0 0 14px"><div class="foto" style="background-image:' + (a.foto ? 'url(&quot;' + a.foto + '&quot;)' : 'none') + '"></div><div><div class="nome" style="margin-top:0">' + esc(a.nome) + '</div><div class="meta">' + esc(a.matricula) + ' · <span class="chip" data-turma="' + esc(a.turma) + '">' + esc(a.turma).replace(' ', '&nbsp;') + '</span></div><div style="margin-top:8px"><span class="nv ' + nivel + '">' + (a.situacao === 'DESLIGADA' ? 'Desligada' + (a.desligadaEm ? ' em ' + esc(a.desligadaEm) : '') : NV[nivel === 'sem' ? 'sem aulas' : nivel]) + '</span></div></div></div>' +
+      '<div class="resumo"><div class="conta"><small>Aulas</small><b>' + a.aulas + '</b></div><div class="conta p"><small>Presenças</small><b>' + a.presencas + '</b></div><div class="conta f"><small>Faltas</small><b>' + a.faltas + '</b></div><div class="conta"><small>Frequência</small><b>' + fmtPct(a.pct) + '</b></div></div>' +
+      '<div class="rolar"><table class="tab"><tr><th>Data</th><th>Turno</th><th>Situação</th><th class="esconde">Registro</th><th>Justificativa</th></tr>' + (a.historico.length ? a.historico.map(function (h) { return '<tr><td>' + dataBr(h.data) + '</td><td>' + esc(h.turno) + '</td><td><span class="nv ' + (h.status === 'PRESENTE' ? 'ok' : h.status === 'FALTA' ? 'alerta' : 'atencao') + '">' + esc(h.status) + '</span></td><td class="esconde">' + esc(h.hora ? String(h.hora).slice(11, 16) + ' · ' + h.tipo : h.tipo) + '</td><td>' + esc(h.just) + '</td></tr>'; }).join('') : '<tr><td colspan="5">Sem aulas registradas no período.</td></tr>') + '</table></div>';
+    $('janDet').classList.remove('oculto');
+  }).catch(function (e) { toast(e.message); });
+}
+function verChamada(id) {
+  chamar('chamadaDetalhe', { sessao: id }).then(function (c) {
+    $('detRelTit').textContent = 'Lista de presença · ' + c.turma + ' · ' + c.turno; $('detRelSub').textContent = dataBr(c.data) + (c.atividade ? ' · ' + c.atividade : '') + ' · aberta por ' + c.abertaPor + ' · gerado em ' + new Date().toLocaleString('pt-BR');
+    var pres = c.lista.filter(function (x) { return x.status === 'PRESENTE'; }).length;
+    $('detCorpo').innerHTML = '<div class="resumo"><div class="conta"><small>Na lista</small><b>' + c.lista.length + '</b></div><div class="conta p"><small>Presentes</small><b>' + pres + '</b></div><div class="conta f"><small>Faltas</small><b>' + c.lista.filter(function (x) { return x.status === 'FALTA'; }).length + '</b></div><div class="conta"><small>Situação</small><b style="font-size:20px">' + esc(c.status) + '</b></div></div>' +
+      '<div class="rolar"><table class="tab"><tr><th>Cursista</th><th>Situação</th><th class="esconde">Horário</th><th>Justificativa</th></tr>' + c.lista.map(function (x) { return '<tr><td>' + esc(x.nome) + '<br><small style="color:var(--cinza)">' + esc(x.matricula) + '</small></td><td><span class="nv ' + (x.status === 'PRESENTE' ? 'ok' : x.status === 'FALTA' ? 'alerta' : 'atencao') + '">' + esc(x.status) + '</span></td><td class="esconde">' + esc(x.hora ? String(x.hora).slice(11, 16) + ' · ' + x.tipo : '') + '</td><td>' + esc(x.just) + '</td></tr>'; }).join('') + '</table></div>';
+    $('janDet').classList.remove('oculto');
+  }).catch(function (e) { toast(e.message); });
+}
+function baixarCsv(nome, linhas) {
+  var csv = '﻿' + linhas.map(function (l) { return l.map(function (v) { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function imprimir(janela) { document.body.classList.toggle('imprime-jan', !!janela); window.print(); setTimeout(function () { document.body.classList.remove('imprime-jan'); }, 800); }
+
 // ---------- eventos ----------
 $('lgBtn').onclick = entrar;
 $('snBtn').onclick = salvarSenha;
@@ -485,6 +633,16 @@ $('manSim').onclick = confirmarManual;
 $('btEncerrar').onclick = preEncerrar;
 $('fimNao').onclick = function () { $('janFim').classList.add('oculto'); };
 $('fimSim').onclick = encerrar;
+$('nav').onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v === 'paineis') abrirPaineis(); else { navOn('chamada'); if (st.ses) entrarNaChamada(st.ses); else { mostra('telaInicio'); carregarChamadas(); } } };
+$('fBtn').onclick = carregarPainel;
+$('fNivel').onchange = tabelaAlunos;
+$('tabAlunos').onclick = function (e) { var r = e.target.closest('[data-m]'); if (r) verAluno(r.dataset.m); };
+$('tabCham').onclick = function (e) { var r = e.target.closest('[data-s]'); if (r) verChamada(r.dataset.s); };
+$('detFechar').onclick = function () { $('janDet').classList.add('oculto'); };
+$('detPdf').onclick = function () { imprimir(true); };
+$('pdfGeral').onclick = function () { imprimir(false); };
+$('csvAlunos').onclick = function () { if (!P) return; baixarCsv('frequencia-cursistas.csv', [['Matrícula', 'Nome', 'Turma', 'Situação da matrícula', 'Aulas', 'Presenças', 'Faltas', 'Justificadas', 'Frequência (%)', 'Nível']].concat(alunosFiltrados().map(function (a) { return [a.matricula, a.nome, a.turma, a.situacao, a.aulas, a.presencas, a.faltas, a.justificadas, a.pct == null ? '' : String(a.pct).replace('.', ','), NV[a.nivel]]; }))); };
+$('csvCham').onclick = function () { if (!P) return; baixarCsv('frequencia-chamadas.csv', [['Data', 'Turma', 'Turno', 'Atividade', 'Elegíveis', 'Presentes', 'Faltosos', 'Aberta por']].concat(P.chamadas.map(function (c) { return [dataBr(c.data), c.turma, c.turno, c.atividade, c.elegiveis, c.presentes, c.faltosos, c.abertaPor]; }))); };
 document.addEventListener('visibilitychange', function () { if (document.hidden) pararCamera(); else if (st.ses && st.ses.status === 'ABERTA' && !$('telaCham').classList.contains('oculto')) ligarCamera(); });
 $('lgEmail').value = localStorage.getItem('freq_email') || '';
 // sai sozinho depois de 30 minutos sem tocar na tela (tablet compartilhado)
