@@ -65,15 +65,19 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .lista .acao{margin-left:auto}
 .mini{padding:8px 14px;min-height:0;font-size:15px}
 /* chamada */
+/* itens de grade nunca ficam mais largos que a tela (nome comprido não empurra o layout) */
+.cham>*,.painel>*,.res>*,.grade2>*,.opcoes>*,.contas>*,.resumo>*,.filtros>*,.inds>*,.graf>*,.duas>*,.lista li>*{min-width:0}
+.res .nome,.lista li,.tab td,.jan h2,#chSub{overflow-wrap:break-word}
 .cham{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:960px){.cham{grid-template-columns:1fr;gap:14px}.cam{aspect-ratio:auto;height:min(52vh,520px)}.painel{display:flex;flex-direction:column}.painel .res{order:-1}.painel .barra-p{order:0}}
+@media (max-width:960px){.cham{grid-template-columns:minmax(0,1fr);gap:14px}.cam{aspect-ratio:auto;height:min(52vh,520px)}.painel{display:flex;flex-direction:column}.painel .res{order:-1}.painel .barra-p{order:0}}
 .cab-ch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .cab-ch h2{font-size:32px;color:var(--petroleo);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chip{display:inline-block;font-family:Anton,sans-serif;font-weight:400;padding:4px 12px 3px;background:var(--tc,#3d5654);color:var(--tf,#fff);letter-spacing:.03em}
 #telaCham[data-turma] .cam{outline:6px solid var(--tc);outline-offset:-6px}
 .cab-ch .sub{font-weight:700;color:var(--cinza)}
 .cab-ch .dir{margin-left:auto;display:flex;gap:10px}
-.cam{position:relative;background:#0b1514;aspect-ratio:4/3;overflow:hidden}
+.cam{position:relative;background:#0b1514;aspect-ratio:4/3;overflow:hidden;width:100%;max-width:100%}
+@media (max-width:960px){.cam{aspect-ratio:auto}}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam .mira{position:absolute;inset:14% 22%;border:4px solid rgba(255,255,255,.85);box-shadow:0 0 0 2000px rgba(0,0,0,.28)}
 .cam .aviso{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(11,21,20,.78);color:#fff;font-weight:700;font-size:17px}
@@ -99,7 +103,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .manual input{flex:1}
 .ult h3{font-size:18px;color:var(--petroleo);margin-bottom:6px}
 .ult li{font-size:16px}
-.ult .hora{margin-left:auto;font-weight:800;color:var(--verde)}
+.ult .hora{margin-left:auto;font-weight:800;color:var(--verde);white-space:nowrap;flex-shrink:0}
 /* janelas */
 .veu{position:fixed;inset:0;background:rgba(11,21,20,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
 .jan{background:#fff;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:26px}
@@ -138,7 +142,7 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
 .cab-rel{display:none}
 .jan .cab-rel{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--roxo);padding-bottom:10px;margin-bottom:14px}.jan .cab-rel img{height:30px}.jan .cab-rel h2{font-size:22px;color:var(--petroleo);margin:0}.jan .cab-rel small{display:block;font-weight:600;color:var(--cinza);font-size:12px;margin-top:4px}
 .cab-tab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.cab-tab h3{font-size:20px;color:var(--petroleo)}.cab-tab .acoesrel{margin:0}
-@media (max-width:960px){.filtros{grid-template-columns:1fr 1fr}.inds{grid-template-columns:repeat(2,1fr)}.graf{grid-template-columns:1fr}}
+@media (max-width:960px){.tab .esconde{display:none}.tab td:first-child{min-width:190px}.filtros{grid-template-columns:1fr 1fr}.inds{grid-template-columns:repeat(2,1fr)}.graf{grid-template-columns:1fr}}
 @media (max-width:640px){.nav{padding:0 8px}.nav button{flex:1;padding:12px 6px;font-size:15px}.filtros{grid-template-columns:1fr}.tab .esconde{display:none}.barra{grid-template-columns:70px 1fr 50px}}
 /* impressão / PDF */
 @page{size:A4;margin:14mm 12mm 16mm;@bottom-left{content:"AprovENS · UEA/ENS · Central de Frequência";font:600 9pt Montserrat,Arial,sans-serif;color:#3d5654}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:600 9pt Montserrat,Arial,sans-serif;color:#3d5654}}
@@ -175,6 +179,21 @@ input:focus{outline:3px solid #b58ad6;outline-offset:1px;border-color:var(--roxo
   .manual{flex-direction:column}.manual .btn{width:100%}
   .resumo{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}
   .jan{padding:18px}.jan .acoes .btn{flex:1}
+}
+/* celular: tabelas viram cartões (nada cortado, sem rolar para o lado) */
+@media screen and (max-width:640px){
+  .rolar{overflow:visible}
+  .tab,.tab tbody{display:block}
+  .tab tr:first-child{display:none}
+  .tab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 2px;border-bottom:1px solid var(--linha)}
+  .tab tr.clic:hover td{background:none}.tab tr.clic:active{background:#f5f0fa}
+  .tab td{display:block;border:0;padding:0;min-width:0;overflow-wrap:break-word}
+  .tab td:first-child{grid-column:1/-1;font-size:17px}
+  .tab td[colspan]{grid-column:1/-1}
+  .tab td::before{content:attr(data-r);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin-bottom:3px}
+  .tab td:first-child::before{content:none}
+  .tab .num{text-align:left}
+  .tab select{width:100%;padding:10px!important}
 }
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;z-index:70}
 </style>
@@ -339,6 +358,9 @@ function chamar(acao, p) {
 function mostra(id) { ['telaLogin', 'telaSenha', 'telaInicio', 'telaCham', 'telaPain'].forEach(function (t) { $(t).classList.toggle('oculto', t !== id); }); }
 function erro(id, msg) { var e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
 function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+// rótulos das colunas em cada célula (no celular a tabela vira cartão e mostra o rótulo acima do valor)
+function rotular(t) { if (!t.rows.length) return; var hs = [].map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); }); for (var i = 1; i < t.rows.length; i++) [].forEach.call(t.rows[i].cells, function (c, j) { if (!c.hasAttribute('data-r') && !c.hasAttribute('colspan')) c.setAttribute('data-r', hs[j] || ''); }); }
+new MutationObserver(function () { [].forEach.call(document.querySelectorAll('table.tab'), rotular); }).observe(document.body, { childList: true, subtree: true });
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function dataBr(ymd) { var p = String(ymd).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ymd; }
 // "Terça-feira, 16 de dezembro de 2026" (horário de Manaus)
@@ -593,7 +615,7 @@ function tabelaAlunos() {
 }
 function tabelaChamadas() {
   var l = P ? P.chamadas : [];
-  $('tabCham').innerHTML = '<tr><th>Data</th><th>Turma</th><th>Turno</th><th class="esconde">Atividade</th><th class="num">Presentes</th><th class="num">Faltosos</th><th class="num">%</th></tr>' +
+  $('tabCham').innerHTML = '<tr><th>Data</th><th>Turma</th><th>Turno</th><th class="esconde">Atividade</th><th class="num">Presentes</th><th class="num">Faltosos</th><th class="num">Presença</th></tr>' +
     (l.length ? l.map(function (c) { return '<tr class="clic" data-s="' + esc(c.id) + '"><td>' + dataBr(c.data) + '</td><td><span class="chip" data-turma="' + esc(c.turma) + '">' + esc(c.turma).replace(' ', '&nbsp;') + '</span></td><td>' + esc(c.turno) + '</td><td class="esconde">' + esc(c.atividade) + '</td><td class="num">' + c.presentes + '</td><td class="num">' + c.faltosos + '</td><td class="num">' + fmtPct(c.elegiveis ? Math.round(c.presentes / c.elegiveis * 1000) / 10 : null) + '</td></tr>'; }).join('') : '<tr><td colspan="7">Nenhuma chamada encerrada neste filtro.</td></tr>');
 }
 function verAluno(m) {
